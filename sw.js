@@ -1,6 +1,6 @@
 /* Desvios de Linhas — funciona sem internet para abrir o app.
    Mapa e cálculo de rotas continuam precisando de internet. */
-const CACHE = 'desvios-v1';
+const CACHE = 'jotaguia-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
