@@ -1,7 +1,7 @@
 {
   "name": "Jota Guia",
   "short_name": "Jota Guia",
-  "description": "Jota Guia: desvios de linhas de ônibus, avisos aos motoristas e distâncias entre trajetos.",
+  "description": "Jota Guia: desvios de linhas de ônibus, avisos aos motoristas e itinerários das linhas, desvios e distâncias.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
