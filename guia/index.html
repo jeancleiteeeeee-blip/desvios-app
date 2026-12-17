@@ -9,7 +9,7 @@
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* VOICE: família Jota, agora em azul: direto, grande e legível para o motorista ao volante
@@ -21,7 +21,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{font-size:calc(16px * var(--z,1))}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--cy);outline-offset:2px}
 .hidden{display:none!important}
@@ -45,7 +45,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .rlegend{font-size:12px;color:var(--mut,#5a6b66);margin:2px 0 8px}
 .emb #splash,.emb #appdl{display:none!important}
 @media(max-width:520px){.emb .wmt{display:none}}
-.jgb{display:none}.emb .jgb{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border:0;border-radius:12px;background:#ffffff26;color:#fff;font:700 14px "Plus Jakarta Sans",sans-serif;flex:none}
+.jgb{display:none}.emb .jgb{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border:0;border-radius:12px;background:#ffffff26;color:#fff;font:700 14px Barlow,sans-serif;flex:none}
 .ouvir{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--b1);background:transparent;color:var(--b2);border-radius:22px;padding:6px 14px;font-weight:700;min-height:40px;margin:2px 0 10px}
 .ouvir.on{background:var(--b1);color:#fff}
 .rr li.say{outline:3px solid var(--gold);outline-offset:-3px;border-radius:12px}
@@ -59,10 +59,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .sp-route .rt{fill:none;stroke:#ffffffcc;stroke-width:4;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s .5s ease-out forwards}
 .sp-route .st{fill:#ffcf3a;stroke:#0b5446;stroke-width:2;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .35s ease-out forwards}
 .sp-route .bus{offset-path:path("M10 40 L 90 40 L 90 14 L 200 14 L 200 40 L 330 40");offset-rotate:0deg;animation:drive 2.6s .7s cubic-bezier(.45,.05,.4,1) both}
-.sp-name{font:800 clamp(28px,8.4vw,44px)/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;animation:rise .7s .35s ease-out both}.sp-name b{color:#ffcf3a;font-weight:800}
-.sp-in p{margin:0;color:#d4f5e8;font:500 16px 'Plus Jakarta Sans',sans-serif;animation:rise .7s .55s ease-out both}
+.sp-name{font:800 clamp(28px,8.4vw,44px)/1.05 Barlow,sans-serif;letter-spacing:-.02em;animation:rise .7s .35s ease-out both}.sp-name b{color:#ffcf3a;font-weight:800}
+.sp-in p{margin:0;color:#d4f5e8;font:500 16px Barlow,sans-serif;animation:rise .7s .55s ease-out both}
 .sp-bar{width:160px;height:4px;border-radius:4px;background:#ffffff33;overflow:hidden}.sp-bar i{display:block;height:100%;width:0;background:#ffcf3a;border-radius:4px;animation:fill 3.6s ease-out forwards}
-.sp-ver{color:#c2efdc;font:600 13px 'Plus Jakarta Sans',sans-serif}
+.sp-ver{color:#c2efdc;font:600 13px Barlow,sans-serif}
 @keyframes fill{to{width:100%}}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes drive{from{offset-distance:0%}to{offset-distance:100%}}
 </style>
@@ -83,7 +83,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .bar{display:flex;align-items:center;gap:10px;height:62px}
 .brand{display:flex;align-items:center;gap:10px;border:0;background:none;color:#fff;padding:0;min-height:44px;text-align:left}
 .brand svg{width:38px;height:38px;flex:none;filter:drop-shadow(0 3px 8px #0004)}
-.wmt{font:800 1.15rem/1.05 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;white-space:nowrap}.wmt b{color:var(--gold)}
+.wmt{font:800 1.15rem/1.05 Barlow,sans-serif;letter-spacing:-.02em;white-space:nowrap}.wmt b{color:var(--gold)}
 .ib{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:#ffffff22;color:#fff;font-size:1.35rem;font-weight:700;display:grid;place-items:center}
 .zb{margin-left:auto;display:flex;gap:6px}.zb button{min-width:42px;height:40px;border:0;border-radius:10px;background:#ffffff22;color:#fff;font-weight:800}
 .sticky{position:sticky;top:0;z-index:1000}
@@ -93,7 +93,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 <!-- ===== INÍCIO ===== -->
 <style>
 .hhero{padding:6px 0 22px}
-.hhero h1{margin:6px 0 4px;font:800 clamp(1.7rem,5.6vw,2.4rem)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;text-wrap:balance;animation:rise .5s ease-out both}
+.hhero h1{margin:6px 0 4px;font:800 clamp(1.7rem,5.6vw,2.4rem)/1.08 Barlow,sans-serif;letter-spacing:-.02em;text-wrap:balance;animation:rise .5s ease-out both}
 .hhero p{margin:0 0 16px;color:#d4f5e8;font-size:.95rem;animation:rise .5s .08s ease-out both}
 .search{position:relative;display:block;animation:rise .5s .14s ease-out both}
 .search input{width:100%;height:54px;border:0;border-radius:14px;padding:0 16px 0 48px;background:#fff;color:#10241f;font-size:16px;box-shadow:0 8px 22px #04402f40}
@@ -106,7 +106,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:left;min-height:118px;box-shadow:0 2px 6px #0e1b330d;transition:transform .15s,box-shadow .15s,border-color .15s;animation:rise .45s ease-out both;overflow:hidden}
 .tile:hover{transform:translateY(-2px);border-color:var(--b1);box-shadow:0 10px 22px #1f6fff26}
 .tile::after{content:"›";position:absolute;right:12px;top:10px;font-size:1.4rem;color:var(--soft)}
-.tn{font:800 1.9rem/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tn{font:800 1.9rem/1 Barlow,sans-serif;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tile>span{display:block}.tile b{display:block;font-size:.98rem;font-weight:800;line-height:1.2;padding-right:14px}
 .tile small{display:block;margin-top:3px;color:var(--soft);font-size:.78rem;font-weight:600}
 .res{display:grid;gap:8px}
@@ -138,8 +138,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 <style>
 .lhead{padding:4px 0 16px}
 .lt{display:flex;gap:14px;align-items:center;animation:rise .4s ease-out both}
-.lnum{display:grid;place-items:center;min-width:4.6rem;height:3.6rem;padding:0 .5rem;border-radius:16px;background:#fff;color:#0e8768;font:800 2rem/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;box-shadow:0 8px 18px #04402f40}
-.lt h2{margin:0;font:800 clamp(1.4rem,4.4vw,2rem)/1.08 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em}
+.lnum{display:grid;place-items:center;min-width:4.6rem;height:3.6rem;padding:0 .5rem;border-radius:16px;background:#fff;color:#0e8768;font:800 2rem/1 Barlow,sans-serif;letter-spacing:-.03em;box-shadow:0 8px 18px #04402f40}
+.lt h2{margin:0;font:800 clamp(1.4rem,4.4vw,2rem)/1.08 Barlow,sans-serif;letter-spacing:-.02em}
 .lt p{margin:2px 0 0;color:#d4f5e8;font-size:.82rem;font-weight:600}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#ffffff1f;border-radius:14px;padding:4px;margin-top:14px}
 .seg button{border:0;border-radius:11px;background:transparent;color:#fff;min-height:44px;font-weight:800}
@@ -771,5 +771,25 @@ if(STREETS&&!window.L)addEventListener('load',go,{once:true});else go();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <script></script>
+<style>
+:root{--bg:light-dark(#f3f5f4,#111416);--line:light-dark(#e1e6e3,#2b3034)}
+.band{background:var(--panel);color:var(--ink);border-bottom:2px solid var(--b1)}
+.band::after{display:none}
+.band p,.band small{color:var(--soft)}
+.brand,.wmt{color:var(--ink)}.wmt b{color:var(--b2)}
+.ib,.zb button,.emb .jgb{background:var(--sea);color:var(--b2)}
+.search input{border:1.5px solid var(--line);box-shadow:none;background:var(--panel);color:var(--ink)}
+.chips span{background:var(--sea);border-color:var(--line);color:var(--b2)}
+.tn{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--b2)}
+.lnum{background:var(--b1);color:#fff;box-shadow:none}
+.seg{background:var(--sea)}.seg button{color:var(--soft)}.seg button[aria-pressed=true]{background:var(--b1);color:#fff;box-shadow:none}
+.vpick{border-color:var(--line);background:var(--panel);color:var(--ink)}.vpick .chg{background:var(--b1);color:#fff}
+.go{background:var(--b1);box-shadow:none}
+.mv,.days button[aria-pressed=true],.sheet .pill,.tag,ol.it li.end .n{background:var(--b1)}
+.mv{box-shadow:none}
+.card{box-shadow:none;border-radius:14px}
+.tabs{box-shadow:none}
+h1,h2,h3,.ct{font-family:'Barlow Condensed',Barlow,sans-serif;letter-spacing:0}
+</style>
 </body>
 </html>
