@@ -1005,8 +1005,8 @@ button:disabled{opacity:.5;cursor:wait}
    <div class="row"><div><span>Tela de abertura</span></div><select id="cSplash"><option value="0">Sem abertura</option><option value="2">2 segundos</option><option value="4">4 segundos</option></select></div>
   </div>
   <div class="step"><h3>Trânsito em tempo real</h3>
-   <p class="hint">O mapa ao vivo do Waze já funciona sem nada. Para o app listar as vias fechadas perto das linhas, mostrar o trânsito no mapa e avisar quando um desvio passa por uma interdição, cadastre uma chave grátis da TomTom.</p>
-   <label>Chave da TomTom (API key)<input id="cTT" placeholder="Cole aqui a chave" autocomplete="off" spellcheck="false"></label>
+   <p class="hint">O mapa ao vivo do Waze já funciona sem nada. Para o app listar as vias fechadas perto das linhas, mostrar o trânsito no mapa e avisar quando um desvio passa por uma interdição, a chave da empresa já vem configurada. Só troque se quiser usar outra.</p>
+   <label>Chave da TomTom (API key)<input id="cTT" placeholder="Usando a chave da empresa (já configurada)" autocomplete="off" spellcheck="false"></label>
    <ol class="howl"><li>Abra <a href="https://developer.tomtom.com/" target="_blank" rel="noopener">developer.tomtom.com</a> e crie a conta grátis (não pede cartão).</li><li>No painel, copie a chave <b>API Key</b> e cole acima.</li></ol>
    <p class="hint" id="cTTst"></p>
   </div>
@@ -1523,7 +1523,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const r6=p=>[+p[0].toFixed(6),+p[1].toFixed(6)];
-const APP_VER='1226-17';const KEY='desvios-linhas.v1';
+const APP_VER='1226-18';const KEY='desvios-linhas.v1';
 const DEF_CFG={empresa:'',raio:30,osrm:'https://router.project-osrm.org',contato:'',rodMot:'Respeite a sinalização no local. Dúvidas: falar com o tráfego.',rodPas:'Pedimos desculpas pelo transtorno e agradecemos a compreensão.',link:true,corrPeso:2,ampliada:true,retorno:false,fatorT:1.3,custoKm:'',du:22,sa:4,do:4,splash:4,anim:true,tema:'auto',fonte:'normal',lembrarMapa:true,cidade:'Pindamonhangaba'};
 const COLORS=['#1e5fd1','#7b3fc4','#0f8f86','#c2185b','#5d7a12','#8d5524','#2f4858','#b5179e','#00838f','#6d4c41'];
 
@@ -2095,7 +2095,8 @@ addEventListener('resize',()=>{if(!$('#itinWrap').hidden)itinShow(true)});
 const TT={list:[],t:0,err:'',busy:false,view:'w',flow:null,timer:null};
 const PINDA=[-22.9236,-45.4617];
 const TCAT={0:['❔','Ocorrência'],1:['💥','Acidente'],2:['🌫️','Neblina'],3:['⚠️','Perigo na via'],4:['🌧️','Chuva forte'],5:['🧊','Pista escorregadia'],6:['🐢','Lentidão'],7:['🚧','Faixa interditada'],8:['⛔','Via interditada'],9:['🚧','Obras na via'],10:['💨','Vento forte'],11:['🌊','Alagamento'],14:['🚗','Veículo parado na via']};
-const ttKey=()=>String(S.cfg.ttKey||'').trim();
+const TT_DEF='vxgDFe9BTfhqBHSQ8mZuClB5tjLUe5rF';
+const ttKey=()=>String(S.cfg.ttKey||TT_DEF).trim();
 function traShow(on){const w=$('#traWrap');if(on){const h=document.querySelector('header.top'),pn=$('#sheet');document.documentElement.style.setProperty('--toph',(h?h.getBoundingClientRect().bottom:60)+'px');document.documentElement.style.setProperty('--itl',(isPhone()||!pn?0:pn.getBoundingClientRect().right)+'px');
   const f=$('#wzFrame');const c=cur.block?cur.block.c:PINDA;const src=`https://embed.waze.com/pt-BR/iframe?zoom=${cur.block?15:13}&lat=${c[0]}&lon=${c[1]}${cur.block?'&pin=1':''}`;if(f.dataset.src!==src){f.dataset.src=src;f.src=src}
   $('#wzOpen').href=`https://www.waze.com/pt-BR/live-map/directions?latlng=${c[0]}%2C${c[1]}`;w.hidden=false;traView(TT.view);document.querySelector('.app').classList.add('itin-on');
@@ -2116,10 +2117,10 @@ function ttBBox(){let a=90,b=180,c=-90,d=-180;for(const l of S.lines)for(const p
 async function traFetch(force){const k=ttKey();if(!k){renderTra();return}if(TT.busy)return;if(!force&&Date.now()-TT.t<110000)return;TT.busy=true;
  const st=$('#cTTst');if(st)st.textContent='Consultando a TomTom…';
  const f='{incidents{type,geometry{type,coordinates},properties{id,iconCategory,magnitudeOfDelay,events{description,code},startTime,endTime,from,to,length,delay,roadNumbers,lastReportTime}}}';
- const url=`https://api.tomtom.com/traffic/services/5/incidentDetails?key=${encodeURIComponent(k)}&bbox=${ttBBox().map(x=>x.toFixed(5)).join(',')}&fields=${encodeURIComponent(f)}&language=pt-BR&timeValidityFilter=present`;
+ const url=`https://api.tomtom.com/traffic/services/5/incidentDetails?key=${encodeURIComponent(k)}&bbox=${ttBBox().map(x=>x.toFixed(5)).join(',')}&fields=${encodeURIComponent(f)}&language=pt-PT&timeValidityFilter=present`;
  try{const r=await fetch(url);if(r.status===403||r.status===401)throw new Error('chave');if(!r.ok)throw new Error('http '+r.status);const j=await r.json();
   TT.list=(j.incidents||[]).map(x=>{const g=x.geometry||{},pr=x.properties||{};let pts=g.type==='Point'?[g.coordinates]:(g.coordinates||[]);pts=pts.map(c=>[+c[1],+c[0]]);
-   const ev=(pr.events||[]).map(e=>e.description).filter(Boolean);return{id:String(pr.id||Math.random()),cat:pr.iconCategory|0,mag:pr.magnitudeOfDelay|0,pts,from:pr.from||'',to:pr.to||'',desc:ev.join(' · '),delay:pr.delay||0,len:pr.length||0,start:pr.startTime,end:pr.endTime}}).filter(x=>x.pts.length);
+   const ev=(pr.events||[]).map(e=>e.description).filter(d=>d&&!/^encerrad|^closed/i.test(d));return{id:String(pr.id||Math.random()),cat:pr.iconCategory|0,mag:pr.magnitudeOfDelay|0,pts,from:pr.from||'',to:pr.to||'',desc:ev.join(' · '),delay:pr.delay||0,len:pr.length||0,start:pr.startTime,end:pr.endTime}}).filter(x=>x.pts.length);
   for(const it of TT.list){it.lines=linesNear(it.pts);it.closed=isClosed(it)}
   const rank=it=>(it.closed?0:it.cat===1||it.cat===11?1:it.cat===9||it.cat===7?2:3)*10-(it.lines.length?5:0);
   TT.list.sort((a,b)=>rank(a)-rank(b)||b.mag-a.mag);TT.t=Date.now();TT.err='';if(st)st.textContent=`Chave ativa. ${TT.list.length} ocorrência(s) na região agora.`}
