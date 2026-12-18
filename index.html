@@ -2616,7 +2616,7 @@ $('#t-ini').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 const APK_TAG='verde-1';
 {const ok=()=>{try{return localStorage.getItem(KEY+'.apk')===APK_TAG}catch(e){return false}};
  const inApp=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||document.referrer.startsWith('android-app://');
- $('#updBox').hidden=!inApp||ok();
+ $('#updBox').hidden=!inApp||ok()||!/Android/i.test(navigator.userAgent);
  $('#updOk').onclick=()=>{try{localStorage.setItem(KEY+'.apk',APK_TAG)}catch(e){}$('#updBox').hidden=true;toast('Certo! Aviso escondido neste aparelho.')};
  $('#updDl').addEventListener('click',()=>toast('Baixando… depois de instalar o novo, toque em "Já atualizei".'));}
 $('#bHome').onclick=()=>{if(mode!=='none')setMode('none');tab('ini')};
