@@ -8,7 +8,7 @@ const brg=(a,b)=>{const y=Math.sin((b[1]-a[1])*RAD)*Math.cos(b[0]*RAD),x=Math.co
 const adiff=(a,b)=>{const d=Math.abs(a-b)%360;return d>180?360-d:d};
 
 /* ================= VOZ ================= */
-const CFG=Object.assign({voice:'',rate:1.02,chime:true,alerts:true},(()=>{try{return JSON.parse(st.get('jgv-cfg')||'{}')}catch(e){return{}}})());
+const CFG=Object.assign({voice:'',rate:1.02,chime:true,alerts:true,eng:'nat'},(()=>{try{return JSON.parse(st.get('jgv-cfg')||'{}')}catch(e){return{}}})());
 const saveCfg=()=>st.set('jgv-cfg',JSON.stringify(CFG));
 let VOICES=[];
 function rankVoice(v){const n=(v.name+' '+v.voiceURI).toLowerCase();let r=0;
@@ -37,16 +37,36 @@ let AC=null;
 function chime(kind){if(!CFG.chime)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,notes=kind==='warn'?[880,660]:kind==='ok'?[660,880]:[740,988];
  notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.14);g.gain.linearRampToValueAtTime(.16,t+i*.14+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.14+.22);o.connect(g).connect(AC.destination);o.start(t+i*.14);o.stop(t+i*.14+.25)})}catch(e){}}
 
+
+/* ===== voz natural (Piper, código aberto, roda no próprio aparelho) ===== */
+const SRC=(document.currentScript&&document.currentScript.src)||location.href;
+const NV_ID='pt_BR-faber-medium';
+const NAT={st:st.get('jgv-nat')==='1'?'ok':'none',pct:0,ses:null,lib:null,busy:null,cache:new Map(),err:''};
+async function natLib(){if(!NAT.lib)NAT.lib=await import(new URL('piper/piper.js',SRC).href);return NAT.lib}
+function natOn(){return CFG.eng==='nat'&&NAT.st==='ok'}
+async function natSession(onp){if(NAT.ses)return NAT.ses;if(NAT.busy)return NAT.busy;
+ NAT.busy=(async()=>{const L=await natLib();const s=await L.TtsSession.create({voiceId:NV_ID,progress:p=>{if(p&&p.total){NAT.pct=Math.round(100*p.loaded/p.total);onp&&onp(NAT.pct)}}});NAT.ses=s;return s})();
+ try{return await NAT.busy}finally{NAT.busy=null}}
+async function natDownload(onp){NAT.st='dl';NAT.err='';try{await natSession(onp);await synth('Pronto.');NAT.st='ok';st.set('jgv-nat','1');CFG.eng='nat';saveCfg()}catch(e){NAT.st='none';NAT.err=String(e&&e.message||e);st.set('jgv-nat','0');throw e}}
+async function synth(t){const k=t+'|'+CFG.rate;if(NAT.cache.has(k))return NAT.cache.get(k);const s=await natSession();const b=await s.predict(t);const u=URL.createObjectURL(b);
+ NAT.cache.set(k,u);if(NAT.cache.size>80){const f=NAT.cache.keys().next().value;URL.revokeObjectURL(NAT.cache.get(f));NAT.cache.delete(f)}return u}
+let natAudio=null;
+function natPlay(it,txt){synth(txt).then(u=>{if(cur!==it)return;natAudio=new Audio(u);natAudio.playbackRate=CFG.rate;natAudio.preservesPitch=true;
+  const end=()=>{if(cur!==it)return;cur=null;natAudio=null;if(it.done)try{it.done()}catch(e){}next()};natAudio.onended=end;natAudio.onerror=()=>{devUtter(it)};
+  natAudio.play().catch(()=>devUtter(it))}).catch(()=>{if(cur===it)devUtter(it)})}
+function prefetch(list){if(!natOn())return;let i=0;const go=()=>{if(i>=list.length||!natOn())return;const t=prep(list[i++]);synth(t).catch(()=>{}).then(()=>setTimeout(go,60))};setTimeout(go,400)}
+if(NAT.st==='ok'&&CFG.eng==='nat')setTimeout(()=>natSession().catch(()=>{NAT.err='init'}),1500);
 /* fila com prioridade: conversão (2) passa na frente de alerta (1) e de informação (0) */
 let cur=null;const Q=[];let muted=false;
-function utter(it){const u=new SpeechSynthesisUtterance(prep(it.t));const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='pt-BR';u.rate=CFG.rate;u.pitch=1;u.volume=1;
+function utter(it){cur=it;if(natOn()){natPlay(it,prep(it.t));return}devUtter(it)}
+function devUtter(it){if(!('speechSynthesis' in window)){cur=null;next();return}const u=new SpeechSynthesisUtterance(prep(it.t));const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='pt-BR';u.rate=CFG.rate;u.pitch=1;u.volume=1;
  u.onend=u.onerror=()=>{cur=null;if(it.done)try{it.done()}catch(e){}next()};cur=it;try{speechSynthesis.speak(u)}catch(e){cur=null}}
 function next(){if(cur||!Q.length)return;const it=Q.shift();if(it.chime)chime(it.chime);setTimeout(()=>utter(it),it.chime&&CFG.chime?330:0)}
-function say(t,o){o=o||{};if(muted||!t||!('speechSynthesis' in window))return;const it={t,p:o.p||0,chime:o.chime||null,done:o.done};
- if(cur&&it.p>cur.p){Q.length=0;try{speechSynthesis.cancel()}catch(e){}cur=null}
+function say(t,o){o=o||{};if(muted||!t||!('speechSynthesis' in window||natOn()))return;const it={t,p:o.p||0,chime:o.chime||null,done:o.done};
+ if(cur&&it.p>cur.p){Q.length=0;try{speechSynthesis.cancel()}catch(e){}if(natAudio){natAudio.onended=natAudio.onerror=null;natAudio.pause();natAudio=null}cur=null}
  else if(it.p>=1){for(let i=Q.length-1;i>=0;i--)if(Q[i].p<it.p)Q.splice(i,1)}
  Q.push(it);next()}
-function stop(){Q.length=0;cur=null;try{speechSynthesis.cancel()}catch(e){}}
+function stop(){Q.length=0;cur=null;try{speechSynthesis.cancel()}catch(e){}if(natAudio){natAudio.onended=natAudio.onerror=null;natAudio.pause();natAudio=null}}
 
 /* configurações da voz */
 function openCfg(){loadVoices();let d=document.getElementById('jgvCfg');if(d)d.remove();d=document.createElement('div');d.id='jgvCfg';
@@ -59,9 +79,13 @@ function openCfg(){loadVoices();let d=document.getElementById('jgvCfg');if(d)d.r
  #jgvCfg .row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #e3ece8;font-size:14.5px;font-weight:600}
  #jgvCfg .row input{width:22px;height:22px;accent-color:#16a37f}
  #jgvCfg .bt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#jgvCfg button{min-height:50px;border-radius:14px;border:1.5px solid #cfdcd6;background:#f3f7f5;font:inherit;font-weight:700;font-size:15px;color:#11241f}
- #jgvCfg button.pr{background:#16a37f;border-color:#16a37f;color:#fff}</style>
- <div class="bx" role="dialog" aria-label="Voz do motorista"><h3>🔊 Voz do motorista</h3><p>Escolha a voz mais clara do seu celular. As vozes "online", "natural" ou do Google costumam soar melhor.</p>
- <label for="jgvV">Voz</label><select id="jgvV">${VOICES.length?VOICES.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}"${(pickVoice()||{}).voiceURI===v.voiceURI?' selected':''}>${v.name.replace(/</g,'')} (${v.lang})</option>`).join(''):'<option value="">Voz padrão do aparelho (português)</option>'}</select>
+ #jgvCfg button.pr{background:#008f6c;border-color:#008f6c;color:#fff}
+ #jgvCfg .nat{background:#e6f7f3;border:1.5px solid #b5e6d8;border-radius:16px;padding:12px 14px;margin:6px 0 4px}#jgvCfg .nat b{display:block;font-size:15.5px;color:#1a365d}#jgvCfg .nat span{display:block;font-size:13px;color:#4a6470;margin:3px 0 8px}
+ #jgvCfg .nat button{width:100%;min-height:48px;background:#1a365d;border-color:#1a365d;color:#fff}#jgvCfg .nat .row{border:0;padding:4px 0 0}
+ #jgvCfg .pb{height:8px;border-radius:6px;background:#cfe9e1;overflow:hidden;margin-top:6px}#jgvCfg .pb i{display:block;height:100%;width:0;background:#00b488;transition:width .3s}</style>
+ <div class="bx" role="dialog" aria-label="Voz do motorista"><h3>🔊 Voz do motorista</h3>
+ <div class="nat" id="jgvNat"></div>
+ <label for="jgvV">Voz do aparelho <small style="font-weight:500;color:#5a6b66">(usada quando a natural está desligada)</small></label><select id="jgvV">${VOICES.length?VOICES.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}"${(pickVoice()||{}).voiceURI===v.voiceURI?' selected':''}>${v.name.replace(/</g,'')} (${v.lang})</option>`).join(''):'<option value="">Voz padrão do aparelho (português)</option>'}</select>
  <label for="jgvR">Velocidade da fala: <span id="jgvRv">${CFG.rate.toFixed(2).replace('.',',')}x</span></label><input type="range" id="jgvR" min="0.8" max="1.3" step="0.02" value="${CFG.rate}">
  <div class="row"><span>Sinal sonoro antes dos avisos</span><input type="checkbox" id="jgvC"${CFG.chime?' checked':''}></div>
  <div class="row"><span>Avisar semáforos, radares, lombadas e limite</span><input type="checkbox" id="jgvA"${CFG.alerts?' checked':''}></div>
@@ -69,6 +93,13 @@ function openCfg(){loadVoices();let d=document.getElementById('jgvCfg');if(d)d.r
  document.body.appendChild(d);const g=id=>d.querySelector('#'+id);
  g('jgvV').onchange=e=>{CFG.voice=e.target.value;saveCfg()};g('jgvR').oninput=e=>{CFG.rate=+e.target.value;g('jgvRv').textContent=CFG.rate.toFixed(2).replace('.',',')+'x';saveCfg()};
  g('jgvC').onchange=e=>{CFG.chime=e.target.checked;saveCfg()};g('jgvA').onchange=e=>{CFG.alerts=e.target.checked;saveCfg()};
+ const natBox=()=>{const b=g('jgvNat');if(!b)return;
+  if(NAT.st==='ok')b.innerHTML='<b>✓ Voz natural pronta</b><span>Voz humana em português, de código aberto, que fala direto do celular (funciona sem internet).</span><div class="row"><span>Usar a voz natural</span><input type="checkbox" id="jgvN"'+(CFG.eng==='nat'?' checked':'')+'></div>';
+  else if(NAT.st==='dl')b.innerHTML='<b>Baixando a voz natural… <span id="jgvP" style="display:inline;margin:0">'+NAT.pct+'%</span></b><span>Pode continuar usando o app. Deixe esta janela aberta até terminar.</span><div class="pb"><i id="jgvPb" style="width:'+NAT.pct+'%"></i></div>';
+  else b.innerHTML='<b>Voz natural (menos robótica)</b><span>Voz humana em português, de código aberto, que roda no próprio celular. Baixa uma vez só (cerca de 90 MB, use o Wi-Fi) e depois funciona até sem internet.</span>'+(NAT.err?'<span style="color:#c62828">Não deu para baixar agora. Confira a internet e tente de novo.</span>':'')+'<button type="button" id="jgvDl">⬇ Baixar voz natural</button>';
+  const n=g('jgvN');if(n)n.onchange=e=>{CFG.eng=e.target.checked?'nat':'dev';saveCfg()};
+  const dl=g('jgvDl');if(dl)dl.onclick=()=>{natDownload(p=>{const a=g('jgvP'),bb=g('jgvPb');if(a)a.textContent=p+'%';if(bb)bb.style.width=p+'%'}).then(()=>{natBox();say('Pronto. Esta é a voz natural do Jota Guia.',{p:2})}).catch(()=>natBox());natBox()}};
+ natBox();
  g('jgvT').onclick=()=>{stop();say('Em duzentos metros, vire à direita na Av. Dr. Fontes Júnior. Atenção: semáforo à frente.',{p:2,chime:'alert'})};
  g('jgvOk').onclick=()=>d.remove();d.addEventListener('click',e=>{if(e.target===d)d.remove()})}
 
@@ -150,5 +181,5 @@ const CSS=`.jgc{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;
 function css(){if(document.getElementById('jgvCss'))return;const s=document.createElement('style');s.id='jgvCss';s.textContent=CSS;document.head.appendChild(s)}
 if(document.head)css();else addEventListener('DOMContentLoaded',css);
 
-window.JGV={say,stop,chime,fala,prep,openCfg,cfg:CFG,mute(v){muted=!!v;if(muted)stop()},Route,roadInfo,cachedInfo:k=>cached(k),summary,chips,sumText,Alerts,ICO};
+window.JGV={say,stop,chime,fala,prep,openCfg,prefetch,natural:()=>NAT.st,natErr:()=>NAT.err,cfg:CFG,mute(v){muted=!!v;if(muted)stop()},Route,roadInfo,cachedInfo:k=>cached(k),summary,chips,sumText,Alerts,ICO};
 })();

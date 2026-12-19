@@ -1,38 +1,38 @@
 {
-  "name": "Jota Guia",
-  "short_name": "Jota Guia",
-  "description": "Jota Guia: itinerários das linhas, desvios com avisos e orientação por voz, e distâncias entre trajetos.",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "any",
-  "lang": "pt-BR",
-  "background_color": "#ffffff",
-  "theme_color": "#16a37f",
-  "categories": [
-    "business",
-    "navigation",
-    "productivity"
-  ],
-  "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ]
+ "name": "Jota Guia",
+ "short_name": "Jota Guia",
+ "description": "Jota Guia: itinerários das linhas, desvios com avisos e orientação por voz, distâncias e trânsito em tempo real.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "lang": "pt-BR",
+ "background_color": "#e6f7f3",
+ "theme_color": "#1a365d",
+ "categories": [
+  "business",
+  "navigation",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
 }
