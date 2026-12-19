@@ -144,7 +144,7 @@ const CSS=`.jgc{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;
 .jgc.lim{background:#fff;border:2.5px solid #d7261e;color:#11241f;width:26px;height:26px;padding:0;justify-content:center;border-radius:50%;font-size:11px}
 .jgc.rad{background:#fff1e6;color:#b45309}.jgc.bad{background:#fee2e2;color:#b91c1c}
 .jg-al{display:flex;gap:6px;flex-wrap:wrap}.jg-al span{display:inline-flex;align-items:center;gap:4px;background:#0b1512d9;color:#fff;border-radius:20px;padding:5px 10px;font-weight:700;font-size:13.5px;box-shadow:0 2px 10px #0004}
-.jg-lim{width:58px;height:58px;border-radius:50%;background:#fff;border:6px solid #d7261e;display:grid;place-items:center;font:800 21px/1 system-ui,sans-serif;color:#111;box-shadow:0 4px 14px #0005;position:relative}
+.jg-lim[hidden]{display:none!important}.jg-lim{width:58px;height:58px;border-radius:50%;background:#fff;border:6px solid #d7261e;display:grid;place-items:center;font:800 21px/1 system-ui,sans-serif;color:#111;box-shadow:0 4px 14px #0005;position:relative}
 .jg-lim small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);background:#0b1512;color:#fff;font-size:11.5px;border-radius:8px;padding:1px 6px;white-space:nowrap}
 .jg-lim.over{animation:jgOver .8s infinite}@keyframes jgOver{50%{transform:scale(1.08);box-shadow:0 0 0 8px #d7261e55}}`;
 function css(){if(document.getElementById('jgvCss'))return;const s=document.createElement('style');s.id='jgvCss';s.textContent=CSS;document.head.appendChild(s)}

@@ -552,8 +552,8 @@ document.addEventListener('click',e=>{if(e.target.closest('#vcfg')){e.stopPropag
 const C1='#0e8768';
 function leafRoute(box,P,opt={}){
   const el=document.createElement('div');el.className='lm';box.prepend(el);
-  const m=L.map(el,{zoomControl:false,attributionControl:true,preferCanvas:true});
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,subdomains:'abc',attribution:'© OpenStreetMap'}).addTo(m);
+  const m=L.map(el,{zoomControl:false,attributionControl:true,preferCanvas:true,fadeAnimation:false,zoomSnap:.25});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{updateWhenIdle:true,updateWhenZooming:false,keepBuffer:4,maxZoom:19,subdomains:'abc',attribution:'© OpenStreetMap'}).addTo(m);
   const line=L.polyline(P.c,{color:'#ffffff',weight:10,opacity:.95}).addTo(m);L.polyline(P.c,{color:C1,weight:6}).addTo(m);
   const hl=L.polyline([],{color:'#ffcf3a',weight:9,opacity:.95}).addTo(m);
   const mk=P.st.map((id,i)=>{const [nm,la,lo]=D.S[id],end=i===0||i===P.st.length-1;
@@ -695,6 +695,17 @@ function onPos(pos){
   if(was&&r.d<=70)say('De volta ao itinerário.');
   renderDrive();
 }
+const GV={a:null,b:null,t0:0,dur:900,disp:null,raf:0,hdA:0,lastT:0,map:null,first:true};
+const GCAR='<div class="gv-carr"><svg viewBox="0 0 46 46" width="46" height="46"><circle cx="23" cy="23" r="21" fill="#2f7df6" fill-opacity=".16"/><path d="M23 6 L36 37 L23 29.5 L10 37 Z" fill="#2f7df6" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/></svg></div>';
+function gvCar(m,c){if(GV.map!==m||!F.meMk){GV.map=m;cancelAnimationFrame(GV.raf);GV.raf=0;F.meMk=L.marker(c,{icon:L.divIcon({className:'gv-car',iconSize:[46,46],iconAnchor:[23,23],html:GCAR}),interactive:false,zIndexOffset:1000}).addTo(m);GV.disp=c;GV.first=true;GV.lastT=0}
+ const d=((F.hd-GV.hdA)%360+540)%360-180;GV.hdA+=d;const e=F.meMk.getElement();if(e&&e.firstChild)e.firstChild.style.transform='rotate('+GV.hdA.toFixed(1)+'deg)';
+ if(!F.gps){F.meMk.setLatLng(c);GV.disp=c;GV.first=true;return}
+ if(GV.b&&GV.b[0]===c[0]&&GV.b[1]===c[1])return;
+ const now=performance.now();GV.a=GV.disp||c;GV.b=c;GV.t0=now;GV.dur=Math.max(350,Math.min(1300,GV.lastT?now-GV.lastT:900));GV.lastT=now;cancelAnimationFrame(GV.raf);GV.raf=requestAnimationFrame(gvTick)}
+function gvTick(t){if(!F.on||!F.map||!F.meMk){GV.raf=0;return}let k=Math.min(1,(t-GV.t0)/GV.dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+ const p=[GV.a[0]+(GV.b[0]-GV.a[0])*k,GV.a[1]+(GV.b[1]-GV.a[1])*k];GV.disp=p;F.meMk.setLatLng(p);
+ if(F.acc)F.acc.setLatLng(p);if(F.auto)gvCenter(GV.map,p);GV.raf=t-GV.t0<GV.dur?requestAnimationFrame(gvTick):0}
+function gvCenter(m,p){if(GV.first){m.setView(p,17.5,{animate:false});GV.first=false}const z=m.getZoom(),pt=m.project(p,z).subtract([0,m.getSize().y*.2]);m.setView(m.unproject(pt,z),z,{animate:false})}
 function renderDrive(){
   const Ln=LINES[S.line],V=V0(),P=D.P[V.p],g=geo(V.p),rows=F.rows;
   const ri=rows?Math.max(0,rows.findLastIndex(x=>x.s<=F.s+5)):-1,cur=rows?rows[ri]:null,nx=rows?rows[ri+1]:null;
@@ -721,10 +732,9 @@ function renderDrive(){
   const c=F.me||ll(g.at(F.s)),tgt=nx?ll(g.at(nx.s)):ll(g.at(Math.min(g.len,F.s+300)));
   if(F.map){F.map.sel(si);const m=F.map.m;
     if(nx)F.map.hl.setLatLngs(g.slice(nx.s,nx.e).slice(0,400));else F.map.hl.setLatLngs([]);
-    const ic=L.divIcon({className:'',iconSize:[36,36],iconAnchor:[18,18],html:`<svg class="me-ar" viewBox="0 0 36 36" style="transform:rotate(${F.hd.toFixed(0)}deg)"><circle cx="18" cy="18" r="16" fill="#0b5446" stroke="#fff" stroke-width="3"/><path d="M18 8.5 L24.5 24 L18 20.5 L11.5 24Z" fill="#ffcf3a"/></svg>`});
-    if(!F.meMk)F.meMk=L.marker(c,{icon:ic,interactive:false,zIndexOffset:1000}).addTo(m);else{F.meMk.setLatLng(c);F.meMk.setIcon(ic)}
+    gvCar(m,c);
     if(F.gps){if(!F.acc)F.acc=L.circle(c,{radius:F.gps.acc,color:'#16a37f',weight:1,fillOpacity:.1,interactive:false}).addTo(m);else F.acc.setLatLng(c).setRadius(F.gps.acc)}else if(F.acc){F.acc.remove();F.acc=null}
-    if(F.auto){if(F.gps&&dd>300)m.setView(c,17,{animate:true});else m.fitBounds(L.latLngBounds([c,tgt]),{paddingTopLeft:[40,150],paddingBottomRight:[70,50],maxZoom:17,animate:true})}}
+    if(F.auto&&!F.gps)m.flyToBounds(L.latLngBounds([c,tgt]),{paddingTopLeft:[40,150],paddingBottomRight:[70,50],maxZoom:17,duration:.6});else if(F.auto&&F.gps&&GV.disp&&!GV.raf)gvCenter(m,GV.disp)}
   else{const s=$('#dvsvg');if(s){const mla=(c[0]+tgt[0])/2,mlo=(c[1]+tgt[1])/2,h=Math.max(.003,Math.abs(c[0]-tgt[0])*.8,Math.abs(c[1]-tgt[1])*.8);
     svgDraw(s,P,{sel:P.st[si],me:c,hd:F.hd,hl:nx?g.slice(nx.s,nx.e):null,view:[mla-h,mla+h,mlo-h,mlo+h],noLabels:true})}}
 }
@@ -790,6 +800,12 @@ if(STREETS&&!window.L)addEventListener('load',go,{once:true});else go();
 .card{box-shadow:none;border-radius:14px}
 .tabs{box-shadow:none}
 h1,h2,h3,.ct{font-family:'Barlow Condensed',Barlow,sans-serif;letter-spacing:0}
+</style>
+<style>
+.dv-turn{background:#1d2b38;box-shadow:0 4px 16px #0003;border-radius:16px}.dv-turn .tx{color:#c9d6e2}
+.dv-next{background:#1d2b38e6;border-radius:10px;left:16px;top:calc(118px + env(safe-area-inset-top))}
+.gv-car{background:none;border:0}.gv-carr{width:46px;height:46px;transition:transform .7s ease-out;will-change:transform}
+.dv-nav .gofw{background:#2f7df6;box-shadow:none}.dv-bar i{background:#2f7df6}
 </style>
 </body>
 </html>
