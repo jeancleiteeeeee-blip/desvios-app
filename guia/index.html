@@ -8,9 +8,8 @@
 
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../fonts/fontes.css?v=1">
+<link rel="stylesheet" href="../lib/leaflet.css?v=1.9.4">
 <style>
 /* VOICE: família Jota, agora em azul: direto, grande e legível para o motorista ao volante
    IDEA: a folha de itinerário rua a rua que o fiscal entrega — cada conversão, cada rua, na ordem
@@ -29,6 +28,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 @keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.leaflet-control-attribution{font-size:10px;line-height:1.3}
 </style>
 </head>
 <body>
@@ -73,7 +73,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
   <svg class="sp-route" viewBox="0 0 340 56"><path class="rt" d="M10 40 L 90 40 L 90 14 L 200 14 L 200 40 L 330 40"/>
     <circle class="st" cx="10" cy="40" r="6" style="animation-delay:.6s"/><circle class="st" cx="90" cy="14" r="6" style="animation-delay:1.1s"/><circle class="st" cx="200" cy="40" r="6" style="animation-delay:1.7s"/><circle class="st" cx="330" cy="40" r="6" style="animation-delay:2.3s"/>
     <g class="bus"><svg x="-13" y="-13" width="26" height="26"><use href="#bus"/></svg></g></svg>
-  <div class="sp-bar"><i></i></div><small class="sp-ver">Versão 1226.02</small>
+  <div class="sp-bar"><i></i></div><small class="sp-ver">Versão 1226-21</small>
 </div></div>
 
 <style>
@@ -303,7 +303,8 @@ h3.ct{margin:0 0 10px;font-size:1.1rem;font-weight:800}
   </div>
 </div>
 
-<script src="../jgvoz.js"></script>
+<script src="../lib/leaflet.js?v=1.9.4"></script>
+<script src="../jgvoz.js?v=1226-21"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -317,7 +318,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const DAYS=[['util','Dias úteis'],['sab','Sábado'],['dom','Domingo']];
 const STREETS=/github\.io$|^localhost$|^127\./.test(location.hostname);
 const APP=window.JotaApp||null;
-const OSRM='https://router.project-osrm.org';
+const OSRMS=['https://router.project-osrm.org','https://routing.openstreetmap.de/routed-car'];
 const useLeaf=()=>STREETS&&window.L;
 let D,LINES={},S={line:null,dir:0,vk:null,stop:null,street:null,day:null,tab:store.get('tab')||'ruas'},view=null,lmap=null;
 
@@ -373,7 +374,8 @@ function action(type,mod){
 const RKEY=P=>'ruas2|'+P.sh+'|'+P.st.length+'|'+P.c.length;
 const RMEM={},RLOAD={};
 function cachedStreets(P){if(RMEM[P.i])return RMEM[P.i];const v=store.get(RKEY(P));if(v)try{return RMEM[P.i]=JSON.parse(v)}catch(e){}return null}
-async function osrmJSON(u){for(let k=0;k<3;k++){try{const r=await fetch(u);if(r.status===429){await sleep(1500*(k+1));continue}const j=await r.json();return j}catch(e){if(k===2)throw e;await sleep(800)}}throw new Error('osrm')}
+let osI=0;/* se um servidor falhar, tenta o reserva e continua nele */
+async function osrmJSON(p){if(navigator.onLine===false)throw new Error('osrm');for(let k=0;k<4;k++){try{const r=await fetch(OSRMS[osI]+p,{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});if(r.status!==429&&r.status<500)return await r.json()}catch(e){}osI=1-osI;await sleep(500*(k+1))}throw new Error('osrm')}
 function streetsFor(p,onProg){
   const P=D.P[p];const c=cachedStreets(P);if(c)return Promise.resolve(c);
   if(RLOAD[p])return RLOAD[p];
@@ -385,10 +387,11 @@ function streetsFor(p,onProg){
     for(let ci=0;ci<chunks.length;ci++){
       onProg&&onProg(ci,chunks.length);
       const ch=chunks[ci],co=ch.map(([la,lo])=>lo.toFixed(6)+','+la.toFixed(6)).join(';');
-      let j=await osrmJSON(`${OSRM}/match/v1/driving/${co}?steps=true&overview=false&tidy=true&gaps=ignore&radiuses=${ch.map(()=>25).join(';')}`);
+      let j=await osrmJSON(`/match/v1/driving/${co}?steps=true&overview=false&tidy=true&gaps=ignore&radiuses=${ch.map(()=>25).join(';')}`);
+      if(!j||j.code!=='Ok'&&j.code!=='NoMatch')throw new Error('osrm');
       let legs=[];
       if(j&&j.code==='Ok'&&j.matchings)for(const m of j.matchings)legs.push(...m.legs);
-      else{j=await osrmJSON(`${OSRM}/route/v1/driving/${co}?steps=true&overview=false&continue_straight=true`);if(j&&j.code==='Ok')legs=j.routes[0].legs;else throw new Error('match')}
+      else{j=await osrmJSON(`/route/v1/driving/${co}?steps=true&overview=false&continue_straight=true`);if(j&&j.code==='Ok')legs=j.routes[0].legs;else throw new Error('match')}
       for(const L of legs)for(const st of L.steps){
         const t=st.maneuver.type;if(t==='arrive'||t==='waypoint')continue;
         const q=xy(st.maneuver.location[1],st.maneuver.location[0]),r=g.projFwd(q,sPos);
@@ -705,7 +708,7 @@ function gvCar(m,c){if(GV.map!==m||!F.meMk){GV.map=m;cancelAnimationFrame(GV.raf
 function gvTick(t){if(!F.on||!F.map||!F.meMk){GV.raf=0;return}let k=Math.min(1,(t-GV.t0)/GV.dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
  const p=[GV.a[0]+(GV.b[0]-GV.a[0])*k,GV.a[1]+(GV.b[1]-GV.a[1])*k];GV.disp=p;F.meMk.setLatLng(p);
  if(F.acc)F.acc.setLatLng(p);if(F.auto)gvCenter(GV.map,p);GV.raf=t-GV.t0<GV.dur?requestAnimationFrame(gvTick):0}
-function gvCenter(m,p){if(GV.first){m.setView(p,17.5,{animate:false});GV.first=false}const z=m.getZoom(),pt=m.project(p,z).subtract([0,m.getSize().y*.2]);m.setView(m.unproject(pt,z),z,{animate:false})}
+function gvCenter(m,p){if(GV.first){m.setView(p,17.5,{animate:false});GV.first=false}const z=m.getZoom(),sz=m.getSize(),h=GV.hdA*Math.PI/180,o=GV.off||(GV.off=[0,0]),f=GV.offOk===m?.08:1;GV.offOk=m;o[0]+=(Math.sin(h)*sz.x*.22-o[0])*f;o[1]+=(-Math.cos(h)*sz.y*(Math.cos(h)<0?.12:.2)-o[1])*f;const pt=m.project(p,z).add(o);m.setView(m.unproject(pt,z),z,{animate:false})}
 function renderDrive(){
   const Ln=LINES[S.line],V=V0(),P=D.P[V.p],g=geo(V.p),rows=F.rows;
   const ri=rows?Math.max(0,rows.findLastIndex(x=>x.s<=F.s+5)):-1,cur=rows?rows[ri]:null,nx=rows?rows[ri+1]:null;
@@ -774,13 +777,11 @@ function route(){if(F.on)closeDrive();const m=location.hash.match(/^#linha-(\d{3
 matchMedia('(min-width:901px)').addEventListener('change',()=>{if(!$('#linev').classList.contains('hidden'))setTab(S.tab)});
 
 if(STREETS&&!APP)$('#appdl').classList.remove('hidden');
-const go=()=>fetch('data.json').then(r=>r.json()).then(j=>{D=j;build();renderList();route();ready=true;setTimeout(hideSplash,Math.max(0,4000-(Date.now()-t0)))})
+const go=()=>fetch('data.json?v=1226-21').then(r=>r.json()).then(j=>{D=j;build();renderList();route();ready=true;try{if(parent!==window)parent.postMessage({jg:'pronto'},'*')}catch(e){}setTimeout(hideSplash,Math.max(0,4000-(Date.now()-t0)))})
 .catch(()=>{ready=true;hideSplash();$('#list').innerHTML='<p class="empty">Não foi possível carregar as linhas. Recarregue a página.</p>'});
-if(STREETS&&!window.L)addEventListener('load',go,{once:true});else go();
+go();
 }
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-<script></script>
 <style>
 :root{--bg:light-dark(#f2f7f6,#111416);--line:light-dark(#e1e6e3,#2b3034)}
 .band{background:var(--panel);color:var(--ink);border-bottom:2px solid var(--b1)}

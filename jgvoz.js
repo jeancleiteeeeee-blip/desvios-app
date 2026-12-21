@@ -22,10 +22,10 @@ if('speechSynthesis' in window){loadVoices();try{speechSynthesis.addEventListene
 const pickVoice=()=>VOICES.find(v=>v.voiceURI===CFG.voice)||VOICES[0]||null;
 
 /* fala bonita: abreviações das placas viram palavras */
-const ABR=[[/\bAv\.?\s/gi,'Avenida '],[/\bR\.\s/g,'Rua '],[/\bRod\.?\s/gi,'Rodovia '],[/\bEstr\.?\s/gi,'Estrada '],[/\bPça\.?\s|\bPca\.?\s|\bPç\.\s/gi,'Praça '],[/\bTv\.?\s/gi,'Travessa '],[/\bAl\.?\s/gi,'Alameda '],
+const ABR=[[/\bN\.?\s?S(?:ra|enhora)\.?\s/gi,'Nossa Senhora '],[/\b(DRA?|PROFA?|ENG|CAP|CEL|GEN|SGTO?|TEN|GOV|VER|DEP|PRES|MONS|PE|STA|STO|SRA?)\.\s/g,m=>m.charAt(0)+m.slice(1).toLowerCase()],[/\bAv\.?\s/gi,'Avenida '],[/\bR\.\s/g,'Rua '],[/\bRod\.?\s/gi,'Rodovia '],[/\bEstr\.?\s/gi,'Estrada '],[/\bPça\.?\s|\bPca\.?\s|\bPç\.\s/gi,'Praça '],[/\bTv\.?\s/gi,'Travessa '],[/\bAl\.?\s/gi,'Alameda '],
  [/\bDr\.?\s/g,'Doutor '],[/\bDra\.?\s/g,'Doutora '],[/\bProf\.?\s/g,'Professor '],[/\bProfa\.?\s/g,'Professora '],[/\bEng\.?\s/g,'Engenheiro '],[/\bCap\.?\s/g,'Capitão '],[/\bCel\.?\s/g,'Coronel '],[/\bGen\.?\s/g,'General '],
  [/\bSgto\.?\s|\bSgt\.?\s/g,'Sargento '],[/\bTen\.?\s/g,'Tenente '],[/\bGov\.?\s/g,'Governador '],[/\bVer\.?\s/g,'Vereador '],[/\bDep\.?\s/g,'Deputado '],[/\bPres\.?\s/g,'Presidente '],[/\bMons\.?\s/g,'Monsenhor '],[/\bPe\.?\s/g,'Padre '],
- [/\bSta\.?\s/g,'Santa '],[/\bSto\.?\s/g,'Santo '],[/\bSr\.?\s/g,'Senhor '],[/\bSra\.?\s/g,'Senhora '],[/\bN\.\s?Sra\.?\s/g,'Nossa Senhora '],[/\bS\.\s/g,'São '],[/\bJd\.?\s/gi,'Jardim '],[/\bVl\.?\s/gi,'Vila '],[/\bPq\.?\s/gi,'Parque '],
+ [/\bSta\.?\s/g,'Santa '],[/\bSto\.?\s/g,'Santo '],[/\bSr\.?\s/g,'Senhor '],[/\bSra\.?\s/g,'Senhora '],[/\bS\.\s/g,'São '],[/\bJd\.?\s/gi,'Jardim '],[/\bVl\.?\s/gi,'Vila '],[/\bPq\.?\s/gi,'Parque '],
  [/\bkm\b/gi,'quilômetro'],[/\bSP-0*(\d+)/g,(m,n)=>'S P '+n.split('').join(' ')],[/\bBR-0*(\d+)/g,(m,n)=>'B R '+n.split('').join(' ')],[/\s*\/\s*/g,', '],[/\bVIA SEM NOME\b/gi,'via sem nome']];
 function prep(t){t=' '+String(t||'')+' ';for(const[a,b]of ABR)t=t.replace(a,b);
  // nomes em CAIXA ALTA soam melhor em caixa normal
@@ -51,22 +51,33 @@ async function natDownload(onp){NAT.st='dl';NAT.err='';try{await natSession(onp)
 async function synth(t){const k=t+'|'+CFG.rate;if(NAT.cache.has(k))return NAT.cache.get(k);const s=await natSession();const b=await s.predict(t);const u=URL.createObjectURL(b);
  NAT.cache.set(k,u);if(NAT.cache.size>80){const f=NAT.cache.keys().next().value;URL.revokeObjectURL(NAT.cache.get(f));NAT.cache.delete(f)}return u}
 let natAudio=null;
-function natPlay(it,txt){synth(txt).then(u=>{if(cur!==it)return;natAudio=new Audio(u);natAudio.playbackRate=CFG.rate;natAudio.preservesPitch=true;
-  const end=()=>{if(cur!==it)return;cur=null;natAudio=null;if(it.done)try{it.done()}catch(e){}next()};natAudio.onended=end;natAudio.onerror=()=>{devUtter(it)};
-  natAudio.play().catch(()=>devUtter(it))}).catch(()=>{if(cur===it)devUtter(it)})}
+function natPlay(it,txt){let foi=false;const dev=()=>{if(cur!==it||foi)return;foi=true;devUtter(it)};
+ /* se a voz natural demorar, a do aparelho fala no lugar: conversão não pode atrasar */
+ it.vig=setTimeout(dev,it.p>=1?2500:9000);
+ synth(txt).then(u=>{if(cur!==it||foi)return;clearTimeout(it.vig);natAudio=new Audio(u);natAudio.playbackRate=CFG.rate;natAudio.preservesPitch=true;
+  natAudio.onended=()=>{natAudio=null;fim(it)};natAudio.onerror=dev;
+  natAudio.play().catch(dev)}).catch(dev)}
 function prefetch(list){if(!natOn())return;let i=0;const go=()=>{if(i>=list.length||!natOn())return;const t=prep(list[i++]);synth(t).catch(()=>{}).then(()=>setTimeout(go,60))};setTimeout(go,400)}
 if(NAT.st==='ok'&&CFG.eng==='nat')setTimeout(()=>natSession().catch(()=>{NAT.err='init'}),1500);
 /* fila com prioridade: conversão (2) passa na frente de alerta (1) e de informação (0) */
 let cur=null;const Q=[];let muted=false;
 function utter(it){cur=it;if(natOn()){natPlay(it,prep(it.t));return}devUtter(it)}
-function devUtter(it){if(!('speechSynthesis' in window)){cur=null;next();return}const u=new SpeechSynthesisUtterance(prep(it.t));const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='pt-BR';u.rate=CFG.rate;u.pitch=1;u.volume=1;
- u.onend=u.onerror=()=>{cur=null;if(it.done)try{it.done()}catch(e){}next()};cur=it;try{speechSynthesis.speak(u)}catch(e){cur=null}}
-function next(){if(cur||!Q.length)return;const it=Q.shift();if(it.chime)chime(it.chime);setTimeout(()=>utter(it),it.chime&&CFG.chime?330:0)}
+function devUtter(it){if(cur!==it)return;clearTimeout(it.vig);if(!('speechSynthesis' in window)){fim(it);return}const u=new SpeechSynthesisUtterance(prep(it.t));const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='pt-BR';u.rate=CFG.rate;u.pitch=1;u.volume=1;
+ u.onend=u.onerror=()=>fim(it);
+ /* alguns Androids não avisam quando a fala termina: o vigia libera a fila para a voz não emudecer */
+ const max=3500+u.text.length*120/CFG.rate;let voltas=0;const vigia=()=>{if(cur!==it)return;if(speechSynthesis.speaking&&!speechSynthesis.paused&&voltas++<1){it.vig=setTimeout(vigia,max/2);return}try{speechSynthesis.cancel()}catch(e){}fim(it)};it.vig=setTimeout(vigia,max);
+ try{if(speechSynthesis.paused)speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){fim(it)}}
+const soltar=it=>{if(it&&it.done){const d=it.done;it.done=null;setTimeout(()=>{try{d()}catch(e){}},0)}};
+function fim(it){if(cur!==it)return;clearTimeout(it.vig);cur=null;soltar(it);next()}
+/* a vez é reservada antes do sinal sonoro, para duas falas nunca saírem juntas */
+function next(){if(cur||!Q.length)return;const it=Q.shift();cur=it;if(it.chime)chime(it.chime);if(it.chime&&CFG.chime)setTimeout(()=>{if(cur===it)utter(it)},330);else utter(it)}
 function say(t,o){o=o||{};if(muted||!t||!('speechSynthesis' in window||natOn()))return;const it={t,p:o.p||0,chime:o.chime||null,done:o.done};
- if(cur&&it.p>cur.p){Q.length=0;try{speechSynthesis.cancel()}catch(e){}if(natAudio){natAudio.onended=natAudio.onerror=null;natAudio.pause();natAudio=null}cur=null}
- else if(it.p>=1){for(let i=Q.length-1;i>=0;i--)if(Q[i].p<it.p)Q.splice(i,1)}
+ if(cur&&it.p>cur.p){const a=cur;cur=null;clearTimeout(a.vig);calar();soltar(a)}
+ /* o que ainda esperava na fila e é menos importante sai; instrução nova de conversão substitui a antiga */
+ if(it.p>=1)for(let i=Q.length-1;i>=0;i--)if(Q[i].p<it.p||(it.p>=2&&Q[i].p>=2))soltar(Q.splice(i,1)[0]);
  Q.push(it);next()}
-function stop(){Q.length=0;cur=null;try{speechSynthesis.cancel()}catch(e){}if(natAudio){natAudio.onended=natAudio.onerror=null;natAudio.pause();natAudio=null}}
+function calar(){try{speechSynthesis.cancel()}catch(e){}if(natAudio){natAudio.onended=natAudio.onerror=null;natAudio.pause();natAudio=null}}
+function stop(){Q.length=0;if(cur)clearTimeout(cur.vig);cur=null;calar()}
 
 /* configurações da voz */
 function openCfg(){loadVoices();let d=document.getElementById('jgvCfg');if(d)d.remove();d=document.createElement('div');d.id='jgvCfg';
@@ -115,7 +126,7 @@ function Route(coords){const n=coords.length,cum=[0];for(let i=1;i<n;i++)cum.pus
 
 /* ================= DADOS DA VIA (OpenStreetMap / Overpass) ================= */
 const EPS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
-async function overpass(q){let last;for(const u of EPS){try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'}});if(r.ok)return await r.json();last=new Error('http '+r.status)}catch(e){last=e}}throw last||new Error('overpass')}
+async function overpass(q){let last;for(const u of EPS){try{const r=await fetch(u,{signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'}});if(r.ok)return await r.json();last=new Error('http '+r.status)}catch(e){last=e}}throw last||new Error('overpass')}
 const kmh=v=>{if(v==null)return null;const m=String(v).match(/(\d+)/);if(!m)return null;let x=+m[1];if(/mph/.test(v))x=Math.round(x*1.609);return x>4&&x<130?x:null};
 const MEM={},LOAD={};
 function infoKey(k){return 'jgri1|'+k}
