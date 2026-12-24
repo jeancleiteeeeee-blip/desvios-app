@@ -1,3 +1,15 @@
+/* ícones da família Jota, usados no app e nos Itinerários */
+window.JI=n=>`<svg class="ji" viewBox="0 0 24 24" aria-hidden="true">${{
+ gps:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ som:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
+ mudo:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>',
+ ajuste:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+ sair:'<path d="M6 6l12 12M18 6 6 18"/>',
+ parar:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
+ mapa:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.5"/>',
+ fechada:'<circle cx="12" cy="12" r="9"/><path d="M7.5 12h9"/>'
+}[n]||''}</svg>`;
 /* Jota Guia — voz do motorista e alertas da via (OpenStreetMap). Criado por Jota. */
 (function(){
 'use strict';

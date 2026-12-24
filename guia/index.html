@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jota Guia · Itinerários</title>
-<meta name="theme-color" content="#00795c">
+<meta name="theme-color" content="#12294b">
 
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -73,7 +73,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
   <svg class="sp-route" viewBox="0 0 340 56"><path class="rt" d="M10 40 L 90 40 L 90 14 L 200 14 L 200 40 L 330 40"/>
     <circle class="st" cx="10" cy="40" r="6" style="animation-delay:.6s"/><circle class="st" cx="90" cy="14" r="6" style="animation-delay:1.1s"/><circle class="st" cx="200" cy="40" r="6" style="animation-delay:1.7s"/><circle class="st" cx="330" cy="40" r="6" style="animation-delay:2.3s"/>
     <g class="bus"><svg x="-13" y="-13" width="26" height="26"><use href="#bus"/></svg></g></svg>
-  <div class="sp-bar"><i></i></div><small class="sp-ver">Versão 1226-21</small>
+  <div class="sp-bar"><i></i></div><small class="sp-ver">Versão 1226-22</small>
 </div></div>
 
 <style>
@@ -127,7 +127,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
       <div class="chips" id="stats"></div></div>
   </div></header>
   <main class="wrap">
-    <div class="sec" id="listT">TODAS AS LINHAS</div>
+    <div class="sec" id="listT">Todas as linhas</div>
     <div id="list"><p class="empty">Carregando linhas…</p></div>
     <a class="appdl hidden" id="appdl" href="Guia%20de%20Linhas%20Pinda.apk"><svg viewBox="0 0 100 100" width="44" height="44"><use href="#logo"/></svg><span><b>Baixar o app para Android</b><span>Guia de Linhas Pinda · versão 1226.02</span></span></a>
     <p class="foot">Jota Guia · Itinerários · Viva Pinda · Criado por Jota<br>Nomes das ruas: © colaboradores do OpenStreetMap</p>
@@ -289,22 +289,22 @@ h3.ct{margin:0 0 10px;font-size:1.1rem;font-weight:800}
   <div class="dv-map" id="dvMapBox">
     <div class="dv-turn" id="dvTurn"><span class="ar" id="dvAr">↑</span><div><div class="dd" id="dvDD"></div><div class="tx" id="dvTx">Siga</div><b id="dvSt"></b></div></div>
     <div class="dv-next hidden" id="dvThen"></div>
-    <div class="dv-fl" style="left:10px;bottom:12px"><button id="dvX">✕ Sair</button><button id="dvVoz">🔊 Voz</button><button id="dvVcfg" aria-label="Configurar a voz">⚙</button></div>
+    <div class="dv-fl" style="left:10px;bottom:12px"><button id="dvX"></button><button id="dvVoz"></button><button id="dvVcfg" aria-label="Configurar a voz"></button></div>
     <div class="jg-al dv-al" id="dvAl"></div><div class="jg-lim dv-lim" id="dvLim" hidden></div>
     <div class="dv-fl" style="right:10px;bottom:28px"><button id="dvCenter">Centralizar</button></div>
   </div>
   <div class="dv-panel">
     <div class="dv-l"><span id="dvLine"></span><span class="gps" id="dvGps"><i></i><span>GPS desligado</span></span></div>
-    <div class="dv-cur"><small>VOCÊ ESTÁ NA</small><b id="dvCur">—</b></div>
+    <div class="dv-cur"><small>Você está na</small><b id="dvCur">—</b></div>
     <div class="dv-stop"><i></i><span class="sn">Próximo ponto: <b id="dvStopN"></b></span><span class="sd" id="dvStopD"></span></div>
     <div class="dv-bar"><i id="dvBar"></i></div>
     <div class="dv-nav"><button id="dvPrev">‹ Rua anterior</button><button class="gofw" id="dvGo">Próxima rua ›</button>
-      <button id="dvGpsBtn">📍 Ligar GPS</button><a id="dvMaps" target="_blank" rel="noopener">Google Maps</a></div>
+      <button id="dvGpsBtn"></button><a id="dvMaps" target="_blank" rel="noopener">Google Maps</a></div>
   </div>
 </div>
 
 <script src="../lib/leaflet.js?v=1.9.4"></script>
-<script src="../jgvoz.js?v=1226-21"></script>
+<script src="../jgvoz.js?v=1226-22"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -458,14 +458,14 @@ function build(){
 const tile=(Ln,i)=>{const n=Object.keys(Ln.vars).length;return `<button class="tile" style="animation-delay:${Math.min(i,14)*35}ms" data-line="${esc(Ln.num)}"><span class="tn">${esc(Ln.num)}</span><span><b>${esc(Ln.name)}</b><small>${n} ${n>1?'trajetos':'trajeto'}</small></span></button>`};
 function renderList(){
   const q=norm($('#q').value.trim()),Ls=Object.values(LINES).sort((a,b)=>a.num.localeCompare(b.num));
-  if(!q){$('#listT').textContent='TODAS AS LINHAS';$('#list').innerHTML=`<div class="tiles">${Ls.map(tile).join('')}</div>`;return}
+  if(!q){$('#listT').textContent='Todas as linhas';$('#list').innerHTML=`<div class="tiles">${Ls.map(tile).join('')}</div>`;return}
   const lm=Ls.filter(Ln=>Ln.num.includes(q)||norm(Ln.name).includes(q)||Object.values(Ln.vars).some(v=>norm(v.label).includes(q)));
   const sm=Object.entries(D.S).filter(([id,s])=>norm(s[0]).includes(q)&&D.byStop[id]).slice(0,25);
   let h='';
   if(lm.length)h+=`<div class="tiles" style="margin-bottom:16px">${lm.map(tile).join('')}</div>`;
   if(sm.length)h+=`<div class="sec">PONTOS</div><div class="res">${sm.map(([id,s])=>{const nums=[...new Set(D.T.filter(t=>D.byStop[id].has(t.p)).map(t=>D.R[t.r][0]))].sort();
     return nums.map(n=>`<button class="ritem" data-line="${esc(n)}" data-stop="${esc(id)}"><span class="tn">${esc(n)}</span><span><b>${esc(s[0])}</b><small>Linha ${esc(n)} · ${esc(LINES[n].name)}</small></span></button>`).join('')}).join('')}</div>`;
-  $('#listT').textContent=lm.length?'LINHAS':'';
+  $('#listT').textContent=lm.length?'Linhas':'';
   $('#list').innerHTML=h||'<p class="empty">Nada encontrado. Tente o número da linha ou parte do nome do ponto.</p>';
 }
 
@@ -504,7 +504,7 @@ function renderTab(){
   if(t==='ruas'){
     const c=cachedStreets(P);
     const head=`<div class="rsum"><span>${km(g.len)}</span><span>${P.st.length} pontos</span><span id="rcount">${c?c.list.length+' ruas':'…'}</span></div>`;
-    if(c){el.innerHTML=`<div class="card"><h3 class="ct">Itinerário rua a rua</h3>${head}<button class="ouvir${OUV.on?' on':''}" id="ouvir">${OUV.on?'⏹ Parar leitura':'🔊 Ouvir itinerário'}</button> <button class="ouvir" id="vcfg" aria-label="Configurar a voz">⚙ Ajustar voz</button>${ruasHTML(V.p,c)}<p class="note">Nomes das ruas pelo OpenStreetMap, casados com o traçado da linha. 🚦 semáforo · 📷 radar · ⛰ lombada · 🛑 pare · círculo vermelho = limite de velocidade. Toque numa rua para ver no mapa.</p></div>`;annotateRuas(V.p);return}
+    if(c){el.innerHTML=`<div class="card"><h3 class="ct">Itinerário rua a rua</h3>${head}<button class="ouvir${OUV.on?' on':''}" id="ouvir">${OUV.on?JI('parar')+'Parar leitura':JI('som')+'Ouvir itinerário'}</button> <button class="ouvir" id="vcfg" aria-label="Configurar a voz">${JI('ajuste')}Ajustar voz</button>${ruasHTML(V.p,c)}<p class="note">Nomes das ruas pelo OpenStreetMap, casados com o traçado da linha. 🚦 semáforo · 📷 radar · ⛰ lombada · 🛑 pare · círculo vermelho = limite de velocidade. Toque numa rua para ver no mapa.</p></div>`;annotateRuas(V.p);return}
     if(!STREETS){el.innerHTML=`<div class="card"><h3 class="ct">Itinerário rua a rua</h3>${head}<div class="warn">Os nomes das ruas são buscados no app ou no site do Guia de Linhas Pinda. Nesta visualização, veja os pontos na aba Pontos.</div></div>`;return}
     el.innerHTML=`<div class="card"><h3 class="ct">Itinerário rua a rua</h3>${head}<div class="load" id="rload"><i></i><span>Montando o itinerário rua a rua…</span></div></div>`;
     const p=V.p;
@@ -542,9 +542,9 @@ function hlRange(){if(S.street==null)return null;const P=D.P[V0().p],c=cachedStr
 
 /* ===== OUVIR ITINERÁRIO (leitura por voz) ===== */
 const OUV={on:false,i:0};
-function ouvirStop(){OUV.on=false;try{window.JGV?JGV.stop():speechSynthesis.cancel()}catch(e){}$$('ol.rr li.say').forEach(li=>li.classList.remove('say'));const b=$('#ouvir');if(b){b.classList.remove('on');b.textContent='🔊 Ouvir itinerário'}}
+function ouvirStop(){OUV.on=false;try{window.JGV?JGV.stop():speechSynthesis.cancel()}catch(e){}$$('ol.rr li.say').forEach(li=>li.classList.remove('say'));const b=$('#ouvir');if(b){b.classList.remove('on');b.innerHTML=JI('som')+'Ouvir itinerário'}}
 function ouvirStart(){const V=V0(),P=D.P[V.p],c=cachedStreets(P);if(!c||!('speechSynthesis' in window)){alert('A leitura por voz não está disponível neste aparelho.');return}
- const rows=streetRows(V.p,c),Ln=LINES[S.line];OUV.on=true;const b=$('#ouvir');if(b){b.classList.add('on');b.textContent='⏹ Parar leitura'}
+ const rows=streetRows(V.p,c),Ln=LINES[S.line];OUV.on=true;const b=$('#ouvir');if(b){b.classList.add('on');b.innerHTML=JI('parar')+'Parar leitura'}
  try{speechSynthesis.cancel()}catch(e){}
  const INF=window.JGV?JGV.cachedInfo('p'+P.i+'|'+P.sh+'|'+P.c.length):null;const items=[{t:`Linha ${Ln.num}, ${Ln.name}, ${V.d?'volta':'ida'}. ${V.label}. ${rows.length} ruas, ${fala(geo(V.p).len)}.`,i:-1}].concat(rows.map((r,i)=>{const sm=INF?JGV.sumText(JGV.summary(INF,r.s,r.e)):'';return{i,t:(i===0?'Saída pela ':r.tx+' ')+r.name+(r.len>=150?`, por ${fala(r.len)}`:'')+'.'+(sm?' '+sm+'.':'')}}),[{i:-1,t:'Chegada em '+D.S[P.st.at(-1)][0]+'. Fim do itinerário.'}]);
  const next=k=>{if(!OUV.on||k>=items.length){ouvirStop();return}const it=items[k];$$('ol.rr li.say').forEach(li=>li.classList.remove('say'));if(it.i>=0){const li=$(`ol.rr li[data-st="${it.i}"]`);if(li){li.classList.add('say');li.scrollIntoView({block:'center',behavior:'smooth'})}}
@@ -640,7 +640,7 @@ $('#sheet').onclick=e=>{if(e.target.id==='sheet'&&sheetMode==='var')$('#sheet').
 
 /* ===== VOZ ===== */
 let voz=store.get('voz')!=='0';
-const vozBtn=()=>{$('#dvVoz').textContent=voz?'🔊 Voz':'🔇 Sem voz'};vozBtn();
+const vozBtn=()=>{$('#dvVoz').innerHTML=JI(voz?'som':'mudo')+(voz?'Voz':'Sem voz')};$('#dvX').innerHTML=JI('sair')+'Sair';$('#dvVcfg').innerHTML=JI('ajuste');$('#dvGpsBtn').innerHTML=JI('gps')+'Ligar GPS';vozBtn();
 function say(t,o){if(!voz)return;try{if(APP&&APP.speak){APP.speak(t);return}}catch(e){}if(window.JGV){JGV.say(t,o||{p:2});return}
   try{if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.speak(u)}}catch(e){}}
 $('#dvVoz').onclick=()=>{voz=!voz;store.set('voz',voz?'1':'0');vozBtn();if(voz)say('Voz ligada')};
@@ -674,11 +674,11 @@ async function keepAwake(){if(APP){try{APP.keepScreenOn(true)}catch(e){}return}t
 document.addEventListener('visibilitychange',()=>{if(F.on&&document.visibilityState==='visible')keepAwake()});
 function startGps(){
   if(!('geolocation' in navigator)){gpsState('bad','GPS indisponível');return}
-  gpsState('','Procurando GPS…');store.set('gps','1');const b=$('#dvGpsBtn');b.textContent='📍 GPS ligado';b.classList.add('gps-on');
+  gpsState('','Procurando GPS…');store.set('gps','1');const b=$('#dvGpsBtn');b.innerHTML=JI('gps')+'GPS ligado';b.classList.add('gps-on');
   try{F.watch=navigator.geolocation.watchPosition(onPos,err=>{gpsState('bad',err.code===1?'GPS sem permissão':'Sem sinal de GPS');if(err.code===1){stopGps(true);store.set('gps','0')}},{enableHighAccuracy:true,maximumAge:1500,timeout:20000})}
   catch(e){gpsState('bad','GPS indisponível')}
 }
-function stopGps(keepMsg){if(F.watch!=null)try{navigator.geolocation.clearWatch(F.watch)}catch(e){}F.watch=null;F.gps=null;F.me=null;if(!keepMsg)gpsState('','GPS desligado');const b=$('#dvGpsBtn');b.textContent='📍 Ligar GPS';b.classList.remove('gps-on')}
+function stopGps(keepMsg){if(F.watch!=null)try{navigator.geolocation.clearWatch(F.watch)}catch(e){}F.watch=null;F.gps=null;F.me=null;if(!keepMsg)gpsState('','GPS desligado');const b=$('#dvGpsBtn');b.innerHTML=JI('gps')+'Ligar GPS';b.classList.remove('gps-on')}
 function gpsState(c,t){const e=$('#dvGps');e.className='gps '+c;e.lastElementChild.textContent=t}
 function onPos(pos){
   if(!F.on)return;
@@ -777,7 +777,7 @@ function route(){if(F.on)closeDrive();const m=location.hash.match(/^#linha-(\d{3
 matchMedia('(min-width:901px)').addEventListener('change',()=>{if(!$('#linev').classList.contains('hidden'))setTab(S.tab)});
 
 if(STREETS&&!APP)$('#appdl').classList.remove('hidden');
-const go=()=>fetch('data.json?v=1226-21').then(r=>r.json()).then(j=>{D=j;build();renderList();route();ready=true;try{if(parent!==window)parent.postMessage({jg:'pronto'},'*')}catch(e){}setTimeout(hideSplash,Math.max(0,4000-(Date.now()-t0)))})
+const go=()=>fetch('data.json?v=1226-22').then(r=>r.json()).then(j=>{D=j;build();renderList();route();ready=true;try{if(parent!==window)parent.postMessage({jg:'pronto'},'*')}catch(e){}setTimeout(hideSplash,Math.max(0,4000-(Date.now()-t0)))})
 .catch(()=>{ready=true;hideSplash();$('#list').innerHTML='<p class="empty">Não foi possível carregar as linhas. Recarregue a página.</p>'});
 go();
 }
@@ -807,6 +807,48 @@ h1,h2,h3,.ct{font-family:Poppins,Inter,sans-serif;letter-spacing:0}
 .dv-next{background:#1d2b38e6;border-radius:10px;left:16px;top:calc(118px + env(safe-area-inset-top))}
 .gv-car{background:none;border:0}.gv-carr{width:46px;height:46px;transition:transform .7s ease-out;will-change:transform}
 .dv-nav .gofw{background:#2f7df6;box-shadow:none}.dv-bar i{background:#2f7df6}
+</style>
+<style>
+/* ===== 1226-22: visual novo, igual ao do app ===== */
+:root{--bg:light-dark(#eef4f2,#0e1826);--panel:light-dark(#fff,#16233a);--ink:light-dark(#12294b,#eaf1f7);--soft:light-dark(#4d6072,#a3b3c4);--line:light-dark(#dbe5e2,#273852);--sea:light-dark(#d8f3e9,#153a41);--b1:#008361;--b2:light-dark(#00705a,#7fe0c0);--sh:0 1px 2px #12294b0d,0 8px 22px -12px #12294b2e}
+.ji{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.band{background:#12294b;color:#fff;border-bottom:0;border-radius:0 0 26px 26px}
+.band p,.band small{color:#c4d2e2}.brand,.wmt{color:#fff}.wmt b{color:#ffb35c}
+.ib,.zb button,.emb .jgb{background:#ffffff1f;color:#fff;border-radius:14px}
+.hhero h1{font:700 clamp(1.7rem,6vw,2.3rem)/1.12 Poppins,Inter,sans-serif}.hhero p{font-size:1rem}
+.search input{border:0;height:58px;border-radius:18px;background:#fff;color:#12294b;box-shadow:none}.search svg{top:18px;stroke:#12294b}
+.chips span{background:#ffffff1f;border:0;color:#fff;font-size:.85rem}
+.sec{font:700 1.1rem Poppins,Inter,sans-serif;color:var(--ink);letter-spacing:0;margin-bottom:12px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.tile{flex-direction:row;align-items:center;gap:14px;min-height:78px;padding:12px 40px 12px 12px;border:0;border-radius:20px;box-shadow:var(--sh);animation:none}
+.tile:hover{transform:none;box-shadow:0 0 0 2px var(--b1)}.tile::after{top:50%;right:16px;transform:translateY(-54%);font-size:1.6rem}
+.tile .tn{flex:none;display:grid;place-items:center;width:66px;height:54px;border-radius:15px;background:var(--b1);color:#fff;font:700 1.45rem/1 Poppins,Inter,sans-serif}
+.tile b{font-size:1.05rem;font-weight:700;padding:0}.tile small{font-size:.85rem;font-weight:500}
+.ritem{border:0;border-radius:18px;box-shadow:var(--sh)}
+.lnum{background:#ff8f0f;color:#12294b;border-radius:18px;font-family:Poppins,Inter,sans-serif;font-weight:700}
+.seg{background:#ffffff1f;border-radius:18px;padding:5px}.seg button{color:#fff;border-radius:14px;min-height:46px;font-weight:700}.seg button[aria-pressed=true]{background:#fff;color:#12294b}
+.vpick{background:#ffffff14;border:0;color:#fff;border-radius:18px}.vpick .chg{background:#fff;color:#12294b}
+.tabs{background:var(--bg);border-bottom:0}.tabs-in{gap:6px;padding-block:10px}
+.tabs button{min-height:44px;border:0;border-radius:22px;font-weight:700;padding:0 12px}.tabs button[aria-selected=true]{background:var(--sea);color:var(--b2)}
+.lwrap{padding-top:6px}
+.card{border:0;border-radius:22px;box-shadow:var(--sh);animation:none}.fig{border:0;border-radius:22px}
+ol.rr li,ol.it li{animation:none}
+.mv{border-radius:15px;background:#12294b}:root[data-theme=dark] .mv{background:#2b5a94}li.end .mv{background:#ff8f0f}
+.rr small{font-size:.85rem;font-weight:500}.rr b{font-weight:700;font-size:1.1rem}.rr .pts span{font-size:.8rem;font-weight:600}.rr .d{font-size:.88rem;font-weight:600}
+.ouvir{border:0;background:var(--sea);min-height:46px;border-radius:16px;gap:8px}.ouvir.on{background:#ff8f0f;color:#12294b}
+.btn,.sx{border:0;background:var(--sea);color:var(--b2);border-radius:18px}
+.go{border-radius:18px;font:700 1.08rem Poppins,Inter,sans-serif;background:var(--b1)}
+.navbar{border-top:0;box-shadow:0 -6px 24px #12294b1f}
+.days button{border:0;background:var(--panel);box-shadow:var(--sh)}.times span{border-radius:14px;font-weight:700}
+.sheet-in{border-radius:26px}.sl button{border-radius:18px}
+.dv-turn{background:#12294b;border-radius:22px}.dv-turn .ar{background:#ff8f0f;color:#12294b;border-radius:18px}.dv-turn.off{background:#c3241c}.dv-turn.off .ar{background:#ffffff26;color:#fff}
+.dv-fl button{border-radius:16px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:700}
+.dv-panel{border-top:0;border-radius:26px 26px 0 0;margin-top:-22px;position:relative;z-index:700;padding-top:16px;box-shadow:0 -6px 24px #12294b26}
+.dv-map .leaflet-bottom{bottom:22px}.dv-map .dv-fl{margin-bottom:22px}
+.dv-cur small{letter-spacing:0;font-size:.82rem;font-weight:600}.dv-cur b,.dv-turn b,.dv-stop b{font-weight:700}
+.dv-nav button,.dv-nav a{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:light-dark(#edf3f1,#1e2d47);border-radius:18px;min-height:56px;font-weight:700}
+.dv-nav .gofw{background:var(--b1);color:#fff}.dv-nav .gps-on{background:#1d4a86;color:#fff}.dv-bar i{background:#ff8f0f}
+@media(min-width:900px) and (min-aspect-ratio:4/3){.dv-panel{border-radius:0;margin:0}.dv-map .dv-fl{margin:0}.dv-map .leaflet-bottom{bottom:0}}
 </style>
 </body>
 </html>

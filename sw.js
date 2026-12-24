@@ -1,7 +1,7 @@
 /* Jota Guia — abre rápido e funciona sem internet.
    O mapa de fundo, o cálculo de rotas e o trânsito continuam precisando de internet.
    A versão (V) é trocada por ferramentas/versao.mjs. */
-const V = '1226-21';
+const V = '1226-22';
 const CACHE = 'jotaguia-' + V;
 const FIXO = 'jotaguia-fixo-1';   // bibliotecas e letras: não mudam entre versões
 const VOZ = 'jotaguia-voz-1';     // motor da voz natural: baixa uma vez e fica guardado
