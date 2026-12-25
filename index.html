@@ -73,7 +73,7 @@ button:disabled{opacity:.5;cursor:wait}
 </style>
 </head>
 <body data-tela="ini" data-gaveta="full">
-<div id="splash" aria-hidden="true"><div class="sp-in"><img src="img/logo.webp" alt="" width="180" height="180"><img src="img/nome.webp" alt="Jota Guia" class="sp-wm"><p>Itinerários, desvios, distâncias e trânsito</p><div class="sp-bar"><i></i></div><small class="sp-ver">Criado por Jota · <span class="appver">Versão 1226-22</span></small></div></div>
+<div id="splash" aria-hidden="true"><div class="sp-in"><img src="img/logo.webp" alt="" width="180" height="180"><img src="img/nome.webp" alt="Jota Guia" class="sp-wm"><p>Itinerários, desvios, distâncias e trânsito</p><div class="sp-bar"><i></i></div><small class="sp-ver">Criado por Jota · <span class="appver">Versão 1226-23</span></small></div></div>
 <style>
 #splash{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff 0,#e6f7f3 60%,#d9f2eb 100%);transition:opacity .45s,visibility .45s}
 #splash.out{opacity:0;visibility:hidden}
@@ -198,11 +198,11 @@ button:disabled{opacity:.5;cursor:wait}
    <button data-go="cfg"><span class="qi" style="background:#4a6470"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><span><b>Configurações</b><small>Avisos, cálculo, aparência, backup</small></span></button>
   </div>
   <details class="step how"><summary>Como fazer um desvio</summary><ol>
-   <li>Em <b>Desvios</b>, toque em "Marcar ponto" e no local fechado no mapa.</li>
-   <li>Confira as linhas que passam ali e toque em <b>Calcular desvios</b>.</li>
+   <li>Em <b>Desvios</b>, arraste o mapa até o alfinete ficar na rua fechada e toque em <b>Fechar aqui</b>.</li>
+   <li>Confira as linhas, escolha o motivo e toque em <b>Traçar os desvios</b>.</li>
    <li>Escolha a melhor <b>opção</b> de cada linha e confira a quilometragem.</li>
    <li>Toque em <b>Avisar</b> para mandar aos motoristas e aos passageiros.</li></ol></details>
-  <button class="lnk aboutl" data-go="sobre" type="button">Jota Guia · <span class="appver">Versão 1226-22</span> · Criado por Jota</button>
+  <button class="lnk aboutl" data-go="sobre" type="button">Jota Guia · <span class="appver">Versão 1226-23</span> · Criado por Jota</button>
  </section>
  <section class="tab" id="t-itin" hidden>
   <div class="th"><h2>Itinerários</h2><p>Escolha a linha. O itinerário rua a rua abre ao lado, com mapa, pontos, horários e orientação por voz.</p></div>
@@ -215,26 +215,32 @@ button:disabled{opacity:.5;cursor:wait}
   <div class="step"><h3>Como usar</h3><ol class="howl"><li>Veja no <b>mapa ao vivo do Waze</b> onde está lento ou fechado. Toque num ícone para ver o detalhe.</li><li>Na lista, as vias fechadas que cortam alguma linha aparecem primeiro, com as linhas afetadas.</li><li>Toque em <b>Criar desvio aqui</b> para marcar a interdição e calcular o desvio na hora.</li></ol><p class="hint">Mapa ao vivo: Waze. Lista de interdições e trânsito no mapa do app: TomTom (precisa da chave grátis, em Configurações).</p></div>
  </section>
  <section class="tab" id="t-int" hidden>
-  <div class="th"><h2>Desvios</h2><p>Marque a interdição, calcule e envie o aviso.</p></div>
   <div class="stepper" id="stepper"><span data-n="1">Marcar</span><span data-n="2">Calcular</span><span data-n="3">Escolher</span><span data-n="4">Avisar</span></div>
   <div id="pgMark">
-  <div class="step" id="stMark">
-   <h3>1. Onde está interditado?</h3>
-   <div class="seg mk2"><button id="bPonto"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Marcar ponto</b><small>cruzamento ou quadra</small></span></button><button id="bTrecho"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M6.8 16.5 17.2 7.5" stroke-dasharray="3 3"/></svg><span><b>Marcar trecho</b><small>rua fechada de A até B</small></span></button></div>
-   <p class="hint" id="mkHint">Toque no botão e depois no mapa. Se preferir, procure a rua na busca do mapa.</p>
-   <label>Local<input id="iLocal" placeholder="Preenchido ao marcar no mapa"></label>
-   <label>Motivo<input id="iMotivo" list="motivos" placeholder="Obra, evento, acidente…"></label>
-   <datalist id="motivos"><option>Obra</option><option>Evento</option><option>Acidente</option><option>Alagamento</option><option>Queda de árvore</option><option>Feira livre</option><option>Manutenção de rede</option></datalist>
-   <details class="more"><summary>Mais detalhes: raio e horário</summary>
-    <div class="two">
-     <label>Raio do bloqueio<span class="inl"><input type="number" id="iR" min="10" max="300" step="5"> m</span></label>
-     <label>Início<input type="datetime-local" id="iIni"></label>
-    </div>
-    <label>Previsão de liberação<input type="datetime-local" id="iFim"></label>
-   </details>
+  <!-- 1: mirar no mapa -->
+  <div id="mkA">
+   <h2 class="mk-t" id="mkTit">Onde a rua está fechada?</h2>
+   <div class="mk-v" id="mkVivo" aria-live="polite"></div>
+   <button id="bFechar" class="mk-go" type="button">Fechar aqui</button>
+   <div class="mk-r"><button id="mkBusca" type="button"></button><button id="mkLoc" type="button"></button><button id="mkTrecho" type="button" aria-pressed="false"></button></div>
   </div>
-  <div id="affected" class="aff" hidden></div>
-  <button id="bCalc" class="primary wide cta">Calcular desvios das linhas</button>
+  <!-- 2: conferir e calcular -->
+  <div id="mkB" hidden>
+   <div class="step" id="stMark">
+    <div class="sh"><h3>Rua fechada</h3><button class="lnk" id="mkMudar" type="button">Mudar o lugar</button></div>
+    <input id="iLocal" aria-label="Nome da rua fechada" placeholder="Nome da rua">
+    <div id="affected" class="mk-aff" hidden></div>
+    <h4 class="mk-q">Por quê?</h4>
+    <div class="mk-c" id="mkMot" role="group" aria-label="Motivo"></div>
+    <div id="mkTamBox"><h4 class="mk-q">Tamanho do bloqueio</h4><div class="mk-c" id="mkTam" role="group" aria-label="Tamanho do bloqueio"></div></div>
+    <details class="more" id="mkMais"><summary>Horário e outros detalhes</summary>
+     <label>Motivo escrito por você<input id="iMotivo" placeholder="Ex.: Obra da Sabesp"></label>
+     <div class="two"><label>Início<input type="datetime-local" id="iIni"></label><label>Previsão de liberação<input type="datetime-local" id="iFim"></label></div>
+     <label>Raio do bloqueio<span class="inl"><input type="number" id="iR" min="10" max="300" step="5"> m</span></label>
+    </details>
+   </div>
+   <button id="bCalc" class="primary wide cta">Traçar os desvios</button>
+  </div>
   <p id="status" class="status"></p>
   <details class="step" id="savedBox"><summary><b>Interdições salvas</b> <span id="nInts" class="mute"></span></summary>
    <div class="btns" style="margin:8px 0"><button id="bNova">Nova interdição</button></div>
@@ -377,7 +383,7 @@ button:disabled{opacity:.5;cursor:wait}
    <p class="hint" id="cUso"></p>
   </div>
   <div class="step"><h3>App para Android</h3><p class="hint" style="margin-top:0">Baixe o instalador do Jota Guia para usar em tela cheia no celular. Se já tiver uma versão antiga, desinstale antes.</p><div class="btns"><a class="btn primary" href="jota-guia.apk" download="Jota Guia.apk">Baixar app (APK)</a></div></div>
-  <div class="step about"><img src="img/logo-peq.webp" alt=""><div><b>Jota Guia</b><br><span class="hint" style="margin:0"><span class="appver">Versão 1226-22</span> · itinerários, desvios, avisos, distâncias e trânsito</span><p class="cred">Criado por <b>Jota</b></p></div></div>
+  <div class="step about"><img src="img/logo-peq.webp" alt=""><div><b>Jota Guia</b><br><span class="hint" style="margin:0"><span class="appver">Versão 1226-23</span> · itinerários, desvios, avisos, distâncias e trânsito</span><p class="cred">Criado por <b>Jota</b></p></div></div>
  </section>
 
  <section class="tab" id="t-dist" hidden>
@@ -795,6 +801,7 @@ details.imp>summary::-webkit-details-marker{display:none}
  @media(max-width:800px){.msearch{left:52px;right:92px}#bLoc{bottom:72px}}
  </style>
  <div class="msearch"><form id="fBusca" role="search"><input id="qBusca" placeholder="Rua, bairro ou lugar" autocomplete="off" enterkeyhint="search"><button aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form><ul id="rBusca" hidden></ul></div>
+ <div id="mira" hidden aria-hidden="true"><svg viewBox="0 0 48 62"><path d="M24 60C24 60 4 38 4 23a20 20 0 0 1 40 0c0 15-20 37-20 37z" fill="#d7261e" stroke="#fff" stroke-width="3"/><rect x="13" y="19" width="22" height="8" rx="2" fill="#fff"/></svg><i></i></div>
  <button id="bLoc" type="button" title="Minha localização" aria-label="Minha localização"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
  <button id="bMapSize" type="button">Ampliar mapa</button>
  <div id="noTiles" hidden style="position:absolute;top:64px;left:56px;right:56px;z-index:600;background:#14233a;color:#fff;padding:12px 14px;border-radius:10px;font-size:14px;box-shadow:0 4px 14px #0006"><b>O fundo do mapa não carregou.</b> As linhas continuam aparecendo, mas sem as ruas. Confira a internet ou troque o fundo no botão <b>Mapas</b>. <button onclick="this.parentElement.hidden=true" style="min-height:32px;margin-top:8px;background:#fff;color:#14233a;border:0">Fechar</button></div>
@@ -851,10 +858,10 @@ details.imp>summary::-webkit-details-marker{display:none}
 <div class="toast" id="toast"></div>
 <div id="print"></div>
 
-<script src="linhas.js?v=1226-22"></script>
+<script src="linhas.js?v=1226-23"></script>
 <script src="lib/leaflet.js?v=1.9.4"></script>
 
-<script src="jgvoz.js?v=1226-22"></script>
+<script src="jgvoz.js?v=1226-23"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -862,7 +869,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const r6=p=>[+p[0].toFixed(6),+p[1].toFixed(6)];
-const APP_VER='1226-22';const KEY='desvios-linhas.v1';
+const APP_VER='1226-23';const KEY='desvios-linhas.v1';
 const DEF_CFG={empresa:'',raio:30,osrm:'https://router.project-osrm.org',contato:'',rodMot:'Respeite a sinalização no local. Dúvidas: falar com o tráfego.',rodPas:'Pedimos desculpas pelo transtorno e agradecemos a compreensão.',link:true,corrPeso:2,ampliada:true,retorno:false,fatorT:1.3,custoKm:'',du:22,sa:4,do:4,splash:4,anim:true,tema:'auto',fonte:'normal',lembrarMapa:true,cidade:'Pindamonhangaba'};
 const COLORS=['#1e5fd1','#7b3fc4','#0f8f86','#c2185b','#5d7a12','#8d5524','#2f4858','#b5179e','#00838f','#6d4c41'];
 
@@ -1215,8 +1222,8 @@ function renderAff(){const box=$('#affected');if(!cur.block||!affIds){box.hidden
 function drawAvoid(){gAvoid.clearLayers();for(const v of S.avoid)L.marker([v.lat,v.lng],{icon:L.divIcon({className:'',html:'<div style="width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #d7261e;display:grid;place-items:center;font:700 13px Inter,sans-serif;color:#d7261e;box-shadow:0 1px 4px #0005">✕</div>',iconSize:[22,22],iconAnchor:[11,11]})}).bindTooltip('Proibido para ônibus: '+(v.name||'')).addTo(gAvoid)}
 function drawLines(){
  CI=null;stopIdx=null;gLines.clearLayers();gStops.clearLayers();
- for(const l of S.lines){if(affIds&&!showAll&&tabNow!=='dist'){if(!affIds.has(l.id))continue}else if(l.hidden)continue;L.polyline(l.coords,{renderer:RL,color:l.color,weight:4,opacity:.55}).bindTooltip(`${l.code||''} ${l.name} ${l.dir?'('+l.dir+')':''}`,{sticky:true}).addTo(gLines)}
- let sl=S.stops;if(affIds&&!showAll&&tabNow!=='dist'){const ids=new Set();S.lines.forEach(l=>{if(affIds.has(l.id))(l.stops||[]).forEach(x=>ids.add(x))});sl=S.stops.filter(x=>!x.id||ids.has(x.id))}
+ for(const l of S.lines){if(affIds&&!showAll&&!mirando()&&tabNow!=='dist'){if(!affIds.has(l.id))continue}else if(l.hidden)continue;L.polyline(l.coords,{renderer:RL,color:l.color,weight:4,opacity:.55}).bindTooltip(`${l.code||''} ${l.name} ${l.dir?'('+l.dir+')':''}`,{sticky:true}).addTo(gLines)}
+ let sl=S.stops;if(affIds&&!showAll&&!mirando()&&tabNow!=='dist'){const ids=new Set();S.lines.forEach(l=>{if(affIds.has(l.id))(l.stops||[]).forEach(x=>ids.add(x))});sl=S.stops.filter(x=>!x.id||ids.has(x.id))}
  for(const s of sl)L.circleMarker([s.lat,s.lng],{renderer:RL,radius:3,color:'#555',weight:1,fillColor:'#fff',fillOpacity:1}).bindTooltip(s.name||'Parada').addTo(gStops);
 }
 function drawBlock(){
@@ -1242,10 +1249,10 @@ function fitAll(){const b=L.latLngBounds([]);if(cur.block)cur.block.pts.forEach(
 /* ---------- gaveta (celular) ---------- */
 let sheetSt='half';
 const navH=()=>isPhone()?70:0;
-function sheetPx(st){const H=innerHeight-56-navH();return st==='peek'?Math.min(150,H*.24):st==='full'?H-8:Math.round(H*.5)}
+function sheetPx(st){const H=innerHeight-56-navH();if(st==='peek'&&mirando())return Math.min(H*.62,($('#mkA').offsetHeight||206)+44);return st==='peek'?Math.min(150,H*.24):st==='full'?H-8:Math.round(H*.5)}
 function setSheet(st,quiet){if(!isPhone())return;sheetSt=st;document.body.dataset.gaveta=st;const px=sheetPx(st);document.documentElement.style.setProperty('--sheet',px+'px');document.documentElement.style.setProperty('--sheetpx',px+'px');
  const b=$('#bMap');if(b){b.setAttribute('aria-pressed',st!=='full');b.title=st==='full'?'Mostrar mapa':'Esconder mapa'}
- if(!quiet)setTimeout(()=>map.invalidateSize(),340)}
+ miraMede();if(!quiet)setTimeout(()=>{if(!mirando())map.invalidateSize()},340)}
 function fitB(b,o){o=o||{};const pad=isPhone()?{paddingTopLeft:[24,72],paddingBottomRight:[24,(sheetSt==='full'?sheetPx('half'):sheetPx(sheetSt))+navH()+16]}:{};map.fitBounds(b,{...o,...pad})}
 {const g=$('#grab'),pn=$('#sheet');let y0=0,h0=0,t0=0,dragging=false,moved=false;
  g.addEventListener('pointerdown',e=>{if(!isPhone())return;dragging=true;moved=false;y0=e.clientY;h0=pn.getBoundingClientRect().height;t0=Date.now();pn.classList.add('drag');g.setPointerCapture(e.pointerId)});
@@ -1268,27 +1275,91 @@ $('#bMapSize').onclick=()=>mapSize(!bigMap);
 addEventListener('resize',()=>map.invalidateSize());
 const stopsVis=()=>{if(map.getZoom()>=15){if(!map.hasLayer(gStops))gStops.addTo(map)}else if(map.hasLayer(gStops))map.removeLayer(gStops)};map.on('zoomend',stopsVis);
 /* ---------- cliques no mapa ---------- */
-function setMode(m){if(m==='none'&&mode!=='none'&&isPhone()&&sheetSt==='peek')setTimeout(()=>{if(sheetSt==='peek')setSheet('half')},250);mode=m;pickBuf=[];if(m!=='none'){if(!mapOn)mapOpen(true);mapSize(true)}$('#map').classList.toggle('picking',m!=='none');$('#bPonto').classList.toggle('on',m==='ponto');$('#bTrecho').classList.toggle('on',m==='trecho')}
+function setMode(m){if(m==='none'&&mode!=='none'&&isPhone()&&sheetSt==='peek')setTimeout(()=>{if(sheetSt==='peek')setSheet('half')},250);mode=m;pickBuf=[];if(m!=='none'){if(!mapOn)mapOpen(true);mapSize(true)}$('#map').classList.toggle('picking',m!=='none');miraUI()}
 map.on('click',async e=>{
  const ll=[e.latlng.lat,e.latlng.lng];
- if(mode==='ponto'){setMode('none');await setBlock([ll])}
- else if(mode==='trecho'){pickBuf.push(ll);if(pickBuf.length===1){gBlock.clearLayers();L.circleMarker(ll,{radius:6,color:'#d7261e'}).addTo(gBlock);toast('Agora clique no fim do trecho interditado.')}else{const[a,b]=pickBuf;setMode('none');let pts=[a,b];status('Seguindo a rua entre os dois pontos…',false,true);try{const r=(await Promise.race([route([a,b],false),sleep(7000).then(()=>[])]))[0];if(r&&r.dist<hav(a,b)*3)pts=r.coords}catch(err){}await setBlock(pts)}}
+ if(mirando()){if(isPhone()||map.getZoom()<MIRA_Z)map.setView(ll,Math.max(17,map.getZoom()));else await miraFechar(ll)}
  else if(mode==='via'){setMode('none');await forceVia(ll)}
  else if(mode==='term'){setMode('none');S.terms.push({id:uid(),name:$('#tNome').value.trim(),lat:+ll[0].toFixed(6),lng:+ll[1].toFixed(6),r:80});$('#tNome').value='';save();drawTerms();renderTerms();toast('Terminal cadastrado.')}
  else if(mode==='avoid'){setMode('none');const v={id:uid(),lat:+ll[0].toFixed(6),lng:+ll[1].toFixed(6),r:25,name:''};S.avoid.push(v);drawAvoid();renderAvoid();v.name=await streetName(ll)||'ponto marcado';save();drawAvoid();renderAvoid();toast('Marcado como proibido: '+v.name)}
  else if(mode==='draw')await drawClick(ll);
  else if(mode==='dist')await distClick(ll);
 });
+/* ---------- mira: marcar a rua fechada ----------
+   No celular o alfinete fica parado no meio do mapa e a pessoa arrasta o mapa.
+   No computador basta clicar. Nos dois casos o ponto gruda na rua por onde a linha passa. */
+const MIRA_Z=15.5,gMira=L.layerGroup().addTo(map),mirando=()=>mode==='ponto'||mode==='trecho';
+let mira=null,miraT=0,miraMouse=null;
+const MOTIVOS=['Obra','Acidente','Evento','Alagamento','Árvore caída','Feira livre'],TAMANHOS=[[30,'Só a esquina'],[60,'Meia quadra'],[120,'Quadra inteira']];
+function miraIma(ll){const k=Math.cos(ll[0]*RAD),mpp=156543*k/2**map.getZoom(),lim=Math.min(150,36*mpp),g=lim/111320,gx=g/k,P=proj(ll),o=[0,0];let m=null;
+ for(const l of S.lines){const c=l.coords;for(let i=1;i<c.length;i++){const a=c[i-1],b=c[i];
+  if(Math.max(a[0],b[0])<ll[0]-g||Math.min(a[0],b[0])>ll[0]+g||Math.max(a[1],b[1])<ll[1]-gx||Math.min(a[1],b[1])>ll[1]+gx)continue;
+  const[d,t]=ptSeg(o,P(a),P(b));if(d<=lim&&(!m||d<m.d-.01))m={d,pt:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}}}
+ return m}
+/* trecho entre dois pontos da mesma linha: usa o traçado dela, sem precisar de internet */
+function miraTrecho(A,B){let m=null;const reta=hav(A,B);
+ const pos=(l,ll)=>{const P=proj(ll),c=l.coords,cum=getCum(l),h=[];for(let i=1;i<c.length;i++){if(Math.abs(c[i][0]-ll[0])>.02&&Math.abs(c[i-1][0]-ll[0])>.02)continue;const[d,t]=ptSeg([0,0],P(c[i-1]),P(c[i]));if(d<12)h.push(cum[i-1]+t*(cum[i]-cum[i-1]))}return h};
+ for(const l of S.lines){const a=pos(l,A);if(!a.length)continue;const b=pos(l,B);for(const x of a)for(const y of b){const d=Math.abs(x-y);if(d<Math.max(200,reta*2.5)&&(!m||d<m.d))m={d,l,x:Math.min(x,y),y:Math.max(x,y)}}}
+ if(!m)return null;const cum=getCum(m.l);return[pointAt(m.l,m.x),...m.l.coords.filter((_,i)=>cum[i]>m.x&&cum[i]<m.y),pointAt(m.l,m.y)]}
+function miraLinhas(pts){const r=+$('#iR').value||S.cfg.raio||30,blk={pts,r,c:pts.length===1?pts[0]:pointAt({coords:pts},getCum({coords:pts}).at(-1)/2)},g=new Map();
+ for(const l of S.lines)if((!g.has(l.code||l.name))&&passages(l,blk).length)g.set(l.code||l.name,l);return[...g.values()].sort((a,b)=>(a.code||'').localeCompare(b.code||''))}
+function miraVe(){miraT=0;if(!mirando())return;gMira.clearLayers();const v=$('#mkVivo'),go=$('#bFechar'),fone=isPhone(),fim=pickBuf.length===1,A=pickBuf[0];
+ $('#mkTit').textContent=mode==='ponto'?'Onde a rua está fechada?':fim?'Onde o trecho termina?':'Onde o trecho começa?';
+ if(A)L.circleMarker(A,{radius:8,color:'#fff',weight:3,fillColor:'#d7261e',fillOpacity:1}).addTo(gMira);
+ if(map.getZoom()<MIRA_Z){mira=null;v.innerHTML=`<p>${fone?'Toque no mapa perto do lugar para aproximar.':'Clique no mapa perto do lugar para aproximar.'}</p>`;go.hidden=go.disabled=false;go.textContent='Aproximar o mapa';return}
+ const c=map.getCenter(),ll=!fone&&miraMouse?miraMouse:[c.lat,c.lng],im=miraIma(ll),pt=im?im.pt:ll;mira={pt,ima:!!im};
+ let pts=[pt];if(fim)pts=miraTrecho(A,pt)||[A,pt];mira.pts=pts;
+ if(im||fim){if(pts.length>1)L.polyline(pts,{color:'#d7261e',weight:9,opacity:.75,interactive:false}).addTo(gMira);else L.circle(pt,{radius:+$('#iR').value||30,color:'#d7261e',weight:2,fillOpacity:.2,interactive:false}).addTo(gMira)}
+ const ls=im||fim?miraLinhas(pts):[];mira.n=ls.length;
+ v.innerHTML=ls.length?`<p>${fone?'':(mode==='ponto'?'Clique para fechar aqui. ':fim?'Clique onde o trecho termina. ':'Clique onde o trecho começa. ')}${ls.length===1?'Passa aqui a linha':'Passam aqui as linhas'}${fone?'':':'}</p><div>${ls.map(l=>`<span class="badge" style="background:${esc(l.color)}">${esc(l.code||l.name)}</span>`).join('')}</div>`
+  :`<p>${fone?'Arraste o mapa até o alfinete ficar em cima da rua.':'Clique no mapa, em cima da rua fechada.'}</p>`;
+ go.hidden=!fone;go.disabled=!(ls.length||mode==='trecho');go.textContent=mode==='ponto'?(ls.length?'Fechar aqui':'Nenhuma linha passa aqui'):fim?'Termina aqui':'Começa aqui'}
+const miraPede=()=>{if(mirando()&&!miraT)miraT=setTimeout(miraVe,70)};
+/* no celular o centro do mapa vira o meio da parte visível: o zoom e a pinça ficam presos no alfinete */
+function miraMede(){const el=$('#map'),on=mirando()&&isPhone()&&sheetSt!=='full';$('#mira').hidden=!on;
+ const h=on?innerHeight-56-navH()-sheetPx(sheetSt)+72:0,novo=h?h+'px':'';if(el.style.height!==novo){const c=map.getCenter();el.style.height=novo;map.invalidateSize({pan:false});if(on)map.setView(c,map.getZoom(),{animate:false})}
+ if(on)$('#mira').style.top=h/2+'px';map.options.touchZoom=map.options.doubleClickZoom=on?'center':true}
+let miraOn=false;
+function miraUI(){const on=mirando(),marca=on||!cur.block;if(on!==miraOn){miraOn=on;if(affIds)drawLines()}$('#mkA').hidden=!marca;$('#mkB').hidden=marca;$('#stepper').hidden=marca&&$('#pgRes').hidden;
+ $('#mkTrecho').setAttribute('aria-pressed',mode==='trecho');$('#mkTrecho').innerHTML=JI('trecho')+'<span>Trecho</span>';document.body.classList.toggle('mirando',on);
+ if(!on){gMira.clearLayers();mira=null;$('#mkTit').textContent='Onde a rua está fechada?';$('#mkVivo').innerHTML='<p>Toque no botão e escolha o lugar no mapa.</p>';$('#bFechar').hidden=$('#bFechar').disabled=false;$('#bFechar').textContent='Escolher no mapa'}
+ miraMede();if(on)miraVe();else mkChips()}
+function mirar(m){if(busy)return;setMode(m||'ponto');if(m!=='trecho'&&!cur.block&&map.getZoom()<13)map.setView(PINDA,14)}
+async function miraFechar(ll){if(!mirando())return mirar('ponto');
+ if(ll){miraMouse=ll;miraVe()}
+ if(!mira){map.setZoom(17);return}
+ if(mode==='ponto'){if(!mira.n)return toast('Nenhuma linha passa nesse ponto. Escolha uma rua com linha de ônibus.');return setBlock([mira.pt])}
+ if(!pickBuf.length){pickBuf.push(mira.pt);miraVe();return}
+ const[a]=pickBuf,b=mira.pt;if(hav(a,b)<15)return toast(isPhone()?'Arraste o mapa até o fim do trecho.':'Clique no fim do trecho.');
+ let pts=miraTrecho(a,b);if(!pts){pts=[a,b];$('#mkVivo').innerHTML='<p>Seguindo a rua entre os dois pontos…</p>';$('#bFechar').disabled=true;
+  try{const r=(await Promise.race([route([a,b],false),sleep(7000).then(()=>[])]))[0];if(r&&r.dist<hav(a,b)*3)pts=r.coords}catch(err){}if(!mirando())return}
+ await setBlock(pts)}
+map.on('move zoom',miraPede);
+map.on('moveend',()=>{if(!mirando())return;miraPede();if(!isPhone()||map.getZoom()<MIRA_Z)return;const c=map.getCenter(),im=miraIma([c.lat,c.lng]);if(!im)return;const d=map.latLngToContainerPoint(im.pt).distanceTo(map.getSize().divideBy(2));if(d>3)map.panTo(im.pt,{duration:.2})});
+map.on('mousemove',e=>{if(mirando()&&!isPhone()){miraMouse=[e.latlng.lat,e.latlng.lng];miraPede()}});
+map.on('dragstart',()=>$('#mira').classList.add('solta'));map.on('dragend',()=>$('#mira').classList.remove('solta'));
+$('#bFechar').onclick=()=>miraFechar();$('#mkMudar').onclick=()=>{const c=cur.block&&cur.block.c;mirar('ponto');if(c)map.setView(c,Math.max(16,map.getZoom()))};
+$('#mkTrecho').onclick=()=>{const m=mode==='trecho'?'ponto':'trecho';mirar(m)};
+$('#mkBusca').innerHTML=JI('lupa')+'<span>Buscar rua</span>';$('#mkBusca').onclick=()=>$('#qBusca').focus();
+$('#mkLoc').innerHTML=JI('gps')+'<span>Onde estou</span>';$('#mkLoc').onclick=()=>$('#bLoc').click();
+function mkChips(){const m=$('#iMotivo').value.trim(),r=cur.block?cur.block.r:0;$('#mkTamBox').hidden=!cur.block||cur.block.pts.length>1;
+ $('#mkMot').innerHTML=MOTIVOS.map(x=>`<button type="button" data-mot="${x}" aria-pressed="${x===m}">${x}</button>`).join('');
+ $('#mkTam').innerHTML=TAMANHOS.map(([v,t])=>`<button type="button" data-tam="${v}" aria-pressed="${v===r}">${t}</button>`).join('')}
+$('#mkB').addEventListener('click',e=>{const b=e.target.closest('[data-mot],[data-tam]');if(!b||busy)return;
+ if(b.dataset.mot){const i=$('#iMotivo');i.value=i.value.trim()===b.dataset.mot?'':b.dataset.mot;i.dispatchEvent(new Event('change'))}
+ else{$('#iR').value=b.dataset.tam;readInfo();status(cur.results.length?'Tamanho alterado. Toque em "Recalcular desvios".':'')}mkChips()});
+$('#iMotivo').addEventListener('input',mkChips);$('#iR').addEventListener('change',()=>setTimeout(mkChips));
 let autoLocal='';
 async function setBlock(pts){
+ if(mirando())setMode('none');
  const r=+$('#iR').value||S.cfg.raio||30;
  const c=pts.length===1?pts[0]:pointAt({coords:pts},getCum({coords:pts}).at(-1)/2);
  readInfo();const blk=cur.block={pts:pts.map(r6),r,c:r6(c)};cur.results=[];
  /* o nome da rua anterior não pode sobrar no aviso da nova interdição */
  if(autoLocal&&cur.info.local===autoLocal){cur.info.local='';$('#iLocal').value=''}
  showAll=false;computeAff();drawBlock();drawResults();drawLines();renderResults();renderAff();stepUI();
- document.activeElement&&document.activeElement.blur();$('#toast').classList.remove('show');const z=Math.max(15,map.getZoom());if(!isPhone()){if(map.getZoom()<15)map.setView(c,16)}else{const g=(sheetPx('half')+navH()-72)/2;map.setView(map.unproject(map.project(c,z).add([0,g-navH()/2]),z),z);mapSize(false);setTimeout(()=>$('#affected').scrollIntoView({behavior:'smooth',block:'start'}),120)}
- const dica=affIds.size?'Confira as linhas afetadas acima e toque em "Calcular desvios".':(S.lines.length?'Nenhuma linha cadastrada passa por aqui. Aumente o raio se o ponto ficou fora da rua.':'Cadastre as linhas em Linhas e terminais.');
+ document.activeElement&&document.activeElement.blur();$('#toast').classList.remove('show');const z=Math.max(15,map.getZoom());if(!isPhone()){if(map.getZoom()<15)map.setView(c,16)}else{const g=(sheetPx('half')+navH()-72)/2;map.setView(map.unproject(map.project(c,z).add([0,g-navH()/2]),z),z);mapSize(false);$('#t-int').scrollTop=0}
+ const dica=affIds.size?'':(S.lines.length?'Nenhuma linha cadastrada passa por aqui. Aumente o raio se o ponto ficou fora da rua.':'Cadastre as linhas em Linhas e terminais.');
  status(dica);
  const n=await streetName(c);if(cur.block!==blk||!n)return;
  if(!$('#iLocal').value.trim()){autoLocal=pts.length>1?n+' (trecho)':n;cur.info.local=autoLocal;$('#iLocal').value=autoLocal;drawBlock();if(cur.results.length)buildAviso()}
@@ -1298,7 +1369,7 @@ async function setBlock(pts){
 function readInfo(){cur.info={local:$('#iLocal').value.trim(),motivo:$('#iMotivo').value.trim(),ini:$('#iIni').value,fim:$('#iFim').value};if(cur.block){const r=+$('#iR').value;if(r>=5&&r!==cur.block.r){cur.block.r=r;drawBlock();computeAff();drawLines();renderAff()}}}
 ['#iLocal','#iMotivo','#iIni','#iFim'].forEach(q=>$(q).addEventListener('change',()=>{readInfo();if(cur.id&&!busy){saveInt();buildAviso()}}));
 function writeInfo(){$('#iLocal').value=cur.info.local||'';$('#iMotivo').value=cur.info.motivo||'';$('#iIni').value=cur.info.ini||'';$('#iFim').value=cur.info.fim||'';$('#iR').value=cur.block?cur.block.r:S.cfg.raio}
-function lockUI(b){busy=b;['#bCalc','#bPonto','#bTrecho','#bNova'].forEach(s=>$(s).disabled=b);document.querySelectorAll('#results button').forEach(x=>x.disabled=b)}
+function lockUI(b){busy=b;['#bCalc','#bFechar','#mkMudar','#bNova','#bNova2'].forEach(s=>$(s).disabled=b);document.querySelectorAll('#results button').forEach(x=>x.disabled=b)}
 const angD=(a,b)=>{const d=Math.abs(a-b)%360;return d>180?360-d:d};
 const tripsOf=l=>l&&l.trips?(l.trips.du||0):0;
 function groupTasks(tasks,blk){
@@ -1355,7 +1426,7 @@ async function fxEnd(title,sub,alerta){$('#fxDone').classList.toggle('warn',!!al
 $('#fxCancel').onclick=()=>{cancelReq=true;if(osCtl)osCtl.abort();$('#fxCancel').textContent='Cancelando…';$('#fxCancel').disabled=true};
 async function calcular(){
  if(busy)return;readInfo();
- if(!cur.block)return status('Marque primeiro o ponto ou trecho interditado no mapa.',true);
+ if(!cur.block)return mirar('ponto');
  if(!S.lines.length)return status('Nenhuma linha cadastrada. Importe ou desenhe na aba Linhas.',true);
  const tasks=[];S.lines.forEach(l=>passages(l,cur.block).forEach(p=>tasks.push({l,p})));
  const groups=groupTasks(tasks,cur.block);
@@ -1398,7 +1469,7 @@ function saveInt(){setTimeout(()=>{if(tabNow==='ini')renderHome()},0);
  const i=S.ints.findIndex(x=>x.id===rec.id);if(i>=0)S.ints[i]=rec;else S.ints.unshift(rec);
  save();renderInts();
 }
-function openInt(id){const x=S.ints.find(i=>i.id===id);if(!x)return;cur=JSON.parse(JSON.stringify(x));focus=null;autoLocal=cur.info.local||'';avKind='mot';avPress('bAvAll');rpage=cur.results.length>1?0:1;setTimeout(()=>pgShow(cur.results.length?'res':'mark'),0);computeAff();drawLines();renderAff();writeInfo();drawBlock();drawResults();renderResults();fitAll();buildAviso();status('')}
+function openInt(id){const x=S.ints.find(i=>i.id===id);if(!x)return;cur=JSON.parse(JSON.stringify(x));focus=null;if(mirando())setMode('none');autoLocal=cur.info.local||'';avKind='mot';avPress('bAvAll');rpage=cur.results.length>1?0:1;setTimeout(()=>pgShow(cur.results.length?'res':'mark'),0);computeAff();drawLines();renderAff();writeInfo();drawBlock();drawResults();renderResults();fitAll();buildAviso();status('')}
 function lineLabel(l){return`${l.code?'Linha '+l.code+' — ':''}${l.name}${l.variant?' · '+l.variant:''}${l.dir?' ('+l.dir+')':''}`}
 function groupLabels(r){const seen=new Map();for(const m of membersOf(r)){const l=lineById(m.lineId);if(!l)continue;const k=`${l.code} ${l.name} (${l.dir||'—'})`;if(!seen.has(k))seen.set(k,{l,vars:[]});if(l.variant)seen.get(k).vars.push(l.variant)}return[...seen.values()]}
 function tripsTxt(r){let du=0,sa=0,dd=0;for(const m of membersOf(r)){const l=lineById(m.lineId);if(l&&l.trips){du+=l.trips.du||0;sa+=l.trips.sa||0;dd+=l.trips.do||0}}const v=n=>n+(n===1?' viagem':' viagens');return du+sa+dd?`${v(du)} em dia útil · ${sa} no sábado · ${dd} no domingo`:''}
@@ -1454,7 +1525,7 @@ function renderResults(){setTimeout(stepUI,0);
  $('#resInfo').innerHTML=`<b>${esc(cur.info.local||'Interdição')}</b><span>${esc(cur.info.motivo?cur.info.motivo+' · ':'')}${pl(n,'desvio','desvios')}</span>`;
  const tabs=`<div class="pager" role="tablist"><button data-pg="0" aria-selected="${rpage===0}">Resumo</button>${cur.results.map((r,i)=>{const l=lineById(r.lineId);return`<button data-pg="${i+1}" aria-selected="${rpage===i+1}" class="${r.ok?'':'bad'}"><span class="dotc" style="background:${esc(l?l.color:'#888')}"></span>${esc(l?(l.code||'—')+(l.dir?' '+l.dir.charAt(0):''):'—')}</button>`}).join('')}</div>`;
  const nav=`<div class="pnav"><button data-pg="${rpage-1}" ${rpage===0?'disabled':''}>‹ Anterior</button><span>${rpage===0?'Resumo':'Desvio '+rpage+' de '+n}</span><button data-pg="${rpage+1}" ${rpage>=n?'disabled':''}>Próximo ›</button></div>`;
- box.innerHTML=tabs+(rpage===0?resumoHtml():cardHtml(rpage-1))+nav+(cur.results.some(r=>r.ok)?'<button class="primary wide next" data-a="next">Avisar motoristas e passageiros →</button>':'');
+ box.innerHTML=tabs+(rpage===0?resumoHtml():cardHtml(rpage-1))+nav+(cur.results.some(r=>r.ok)?'<button class="primary wide next" data-a="next">Avisar motoristas e passageiros</button>':'');
  focus=rpage>0?rpage-1:null;
  if(isPhone()){if(tabNow==='int'&&!$('#pgRes').hidden)setTimeout(fitPage,60)}else if(rpage>0&&!$('#pgRes').hidden&&tabNow==='int')mkMini(rpage-1);
  const sel=box.querySelector('.pager [aria-selected=true]');if(sel)sel.scrollIntoView({block:'nearest',inline:'center'});
@@ -1982,7 +2053,7 @@ $('#fBusca').addEventListener('submit',async e=>{e.preventDefault();const q=$('#
   const r=await fetch(url).then(r=>r.json());
   ul.innerHTML=r.length?r.map((x,i)=>`<li><button type="button" data-i="${i}">${esc(x.display_name.split(',').slice(0,3).join(','))}</button></li>`).join(''):'<li><button type="button" disabled>Nada encontrado. Tente outro nome.</button></li>';
   ul.onclick=ev=>{const b=ev.target.closest('button[data-i]');if(!b)return;const x=r[+b.dataset.i];ul.hidden=true;$('#qBusca').blur();gFind.clearLayers();
-   const ll=[+x.lat,+x.lon];map.setView(ll,17);L.circleMarker(ll,{radius:9,color:'#00a07a',weight:3,fillColor:'#fff',fillOpacity:.9}).bindTooltip(x.display_name.split(',')[0]).addTo(gFind);setTimeout(()=>gFind.clearLayers(),20000);if(isPhone())mapSize(true)};
+   const ll=[+x.lat,+x.lon];map.setView(ll,17);L.circleMarker(ll,{radius:9,color:'#00a07a',weight:3,fillColor:'#fff',fillOpacity:.9}).bindTooltip(x.display_name.split(',')[0]).addTo(gFind);setTimeout(()=>gFind.clearLayers(),20000);if(isPhone()&&!mirando())mapSize(true)};
  }catch(err){ul.innerHTML='<li><button type="button" disabled>Sem conexão com a busca.</button></li>'}});
 $('#qBusca').addEventListener('input',e=>{if(!e.target.value)$('#rBusca').hidden=true});
 document.addEventListener('click',e=>{if(!e.target.closest('.msearch'))$('#rBusca').hidden=true});
@@ -2027,10 +2098,10 @@ function renderHome(){
 }
 $('#t-ini').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;
  const g=b.dataset.go;if(b.dataset.itl){itinAbrir(b.dataset.itl);return}
- if(g==='int'){if(cur.encerrada)novaInt();tab('int');if(!cur.block){setMode('ponto');toast('Toque no mapa onde a rua está fechada.')}}
+ if(g==='int'){if(cur.encerrada)novaInt();tab('int');if(!cur.block&&!mirando())mirar('ponto')}
  else if(g==='itin'){tab('itin')}
  else if(g==='sobre'){tab('cfg');setTimeout(()=>{const a=document.querySelector('#t-cfg .about');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});a.classList.add('flash');setTimeout(()=>a.classList.remove('flash'),1500)}},80)}
- else if(g==='hist'){tab('int');pgShow('mark');$('#savedBox').open=true;setTimeout(()=>$('#savedBox').scrollIntoView({behavior:'smooth'}),80)}
+ else if(g==='hist'){tab('int');if(mirando())setMode('none');setSheet('half');pgShow('mark');$('#savedBox').open=true;setTimeout(()=>$('#savedBox').scrollIntoView({behavior:'smooth'}),80)}
  else if(g)tab(g);
  if(b.dataset.ho){openInt(b.dataset.ho);tab('int')}
  if(b.dataset.hm){tab('dist');openMed(b.dataset.hm)}
@@ -2043,7 +2114,7 @@ const APK_TAG='verde-1';
  $('#updOk').onclick=()=>{try{localStorage.setItem(KEY+'.apk',APK_TAG)}catch(e){}$('#updBox').hidden=true;toast('Certo! Aviso escondido neste aparelho.')};
  $('#updDl').addEventListener('click',()=>toast('Baixando… depois de instalar o novo, toque em "Já atualizei".'));}
 $('#bHome').onclick=()=>{if(mode!=='none')setMode('none');tab('ini')};
-function stepUI(){const st=$('#stepper');if(!st)return;const ok=cur.results.some(r=>r.ok);const bc=$('#bCalc');bc.hidden=!cur.block;bc.classList.toggle('cta',!ok);bc.textContent=ok?'Recalcular desvios':'Calcular desvios das linhas';const n=!cur.block?0:!cur.results.length?1:ok?2:1;
+function stepUI(){const st=$('#stepper');if(!st)return;const ok=cur.results.some(r=>r.ok);const bc=$('#bCalc');bc.hidden=!cur.block;bc.classList.toggle('cta',!ok);bc.textContent=ok?'Recalcular desvios':'Traçar os desvios';if(!mirando())miraUI();const n=!cur.block?0:!cur.results.length?1:ok?2:1;
  [...st.children].forEach((x,i)=>{x.className=i<n?'done':i===n?'now':''})}
 /* backup e config */
 $('#cEmp').value=S.cfg.empresa;$('#cOsrm').value=S.cfg.osrm;
@@ -2060,18 +2131,19 @@ const TABS=['ini','itin','tra','int','dist','lin','av','cfg'];
 function tab(t){if(!TABS.includes(t))return;const was=tabNow;tabNow=t;document.body.dataset.tela=t;const nv=t==='av'?'int':(t==='lin'||t==='cfg')?'ini':t;
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===nv));TABS.forEach(x=>$('#t-'+x).hidden=x!==t);
  $('#bCfg').setAttribute('aria-pressed',t==='cfg');itinShow(t==='itin');traShow(t==='tra');histSync();
- if(was!==t&&mode!=='none'&&(mode==='dist'||t==='itin'||t==='tra'))setMode('none');
+ if(was!==t&&mode!=='none'&&(mode==='dist'||mirando()||t==='itin'||t==='tra'))setMode('none');
  /* camadas do mapa: Distâncias esconde a interdição e os desvios; qualquer outra aba traz de volta */
  if((was==='dist')!==(t==='dist')){const d=t==='dist';[gBlock,gDet].forEach(g=>d?map.removeLayer(g):g.addTo(map));drawLines();renderDist();drawDist();if(d)distFit()}
  if(t==='tra'){renderTra();traFetch();return}if(t==='itin'){renderItinLines();return}
  if(t==='cfg')cfgFill();if(t==='ini'){renderHome();traFetch()}if(t==='int')stepUI();if(isPhone())setTimeout(()=>map.invalidateSize(),80);
- if(t==='int'&&was!=='int'&&!cur.block&&!cur.results.length)setTimeout(()=>map.setView(PINDA,14),isPhone()?360:0);
- const pn=$('#t-'+t);pn.scrollTop=0;if(isPhone())setSheet(['ini','lin','cfg','av'].includes(t)?'full':'half');if(t==='int'&&rpage>0&&!$('#pgRes').hidden){if(!mmap)mkMini(rpage-1);else setTimeout(miniFix,90)}}
+ if(t==='int'&&was!=='int'&&!cur.block&&!cur.results.length){map.setView(PINDA,14,{animate:false});setMode('ponto')}
+ const pn=$('#t-'+t);pn.scrollTop=0;if(isPhone())setSheet(['ini','lin','cfg','av'].includes(t)?'full':mirando()?'peek':'half');if(t==='int'&&rpage>0&&!$('#pgRes').hidden){if(!mmap)mkMini(rpage-1);else setTimeout(miniFix,90)}}
 /* botão Voltar do Android: volta uma tela em vez de fechar o app */
 let histOn=false;
 function histSync(){if(histOn||(tabNow==='ini'&&!NV.on))return;histOn=true;try{history.pushState({jg:1},'')}catch(e){}}
 addEventListener('popstate',()=>{histOn=false;const vz=document.getElementById('jgvCfg');
  if(vz)vz.remove();else if(NV.on)navClose();else if(busy){if(fx.on&&!cancelReq)$('#fxCancel').click()}
+ else if(mirando()&&!cur.block)tab('ini');
  else if(mode!=='none'&&mode!=='draw'){setMode('none');drawBlock()}
  else if(tabNow==='av')tab('int');
  else if(tabNow==='int'&&!$('#pgRes').hidden&&rpage>0&&cur.results.length>1){rpage=0;renderResults();drawResults()}
@@ -2082,11 +2154,9 @@ $('#stepper').addEventListener('click',e=>{const sp=e.target.closest('span[data-
  if(n===4){if(cur.results.some(r=>r.ok)){avKind='mot';avPress('bAvAll');buildAviso();tab('av')}else toast('Calcule os desvios primeiro.')}
  else if(n===1){pgShow('mark');$('#stMark').scrollIntoView({block:'start'})}else if(n===2){pgShow('mark');$('#bCalc').scrollIntoView({block:'center'})}else if(n===3){if(cur.results.length)pgShow('res');else toast('Calcule os desvios primeiro.')}});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.tab)});
-$('#bPonto').onclick=()=>{if(busy)return;setMode(mode==='ponto'?'none':'ponto');if(mode==='ponto')toast('Clique no mapa no local interditado.')};
-$('#bTrecho').onclick=()=>{if(busy)return;setMode(mode==='trecho'?'none':'trecho');if(mode==='trecho')toast('Clique no início do trecho interditado.')};
 $('#bCalc').onclick=calcular;
-function novaInt(){if(busy)return;autoLocal='';cur=blankInt();rpage=0;avKind='mot';avPress('bAvAll');pgShow('mark');focus=null;affIds=null;drawLines();renderAff();writeInfo();drawBlock();drawResults();renderResults();buildAviso();status('Marque o novo local interditado no mapa.')}
-$('#bNova').onclick=novaInt;$('#bNova2').onclick=()=>{novaInt();setMode('ponto');toast('Toque no mapa onde a rua está fechada.')};
+function novaInt(){if(busy)return;autoLocal='';cur=blankInt();rpage=0;avKind='mot';avPress('bAvAll');pgShow('mark');focus=null;affIds=null;drawLines();renderAff();writeInfo();drawBlock();drawResults();renderResults();buildAviso();status('')}
+$('#bNova').onclick=$('#bNova2').onclick=()=>{if(busy)return;novaInt();mirar('ponto')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode!=='none'&&mode!=='draw'){setMode('none');drawBlock()}});
 
 if(fresh&&S.lines.length)save();
@@ -2309,6 +2379,24 @@ button.cta{min-height:58px;border-radius:18px;font:700 18px Poppins,Inter,sans-s
 .avbar{bottom:-28px;padding-bottom:28px;margin-bottom:-28px}
 @media(max-width:800px){.msearch{left:64px;right:104px}.top .mapb[aria-pressed=false]{background:none;color:#fff}.avbar{bottom:-24px;padding-bottom:16px;margin-bottom:-24px}}
 @media(min-width:801px){.msearch{left:68px}}
+/* marcar a rua fechada */
+.mk-go[hidden]{display:none}
+.mk-t{margin:0 2px 8px;font:700 23px/1.15 Poppins,Inter,sans-serif}
+.mk-v{min-height:52px;margin:0 2px 10px;display:flex;flex-direction:column;justify-content:center;gap:6px}.mk-v p{margin:0;font-size:15px;line-height:1.35;color:var(--mute)}.mk-v div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.mk-v .badge{flex:none;font-size:15px}
+.mk-go,.mk-go:hover{width:100%;min-height:62px;border:0;border-radius:20px;background:#ff8f0f;color:#12294b;font:700 20px Poppins,Inter,sans-serif}.mk-go:disabled{background:light-dark(#d5dfdc,#2a3d5b);color:var(--mute);opacity:1;font-size:17px;cursor:default}
+.mk-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px}.mk-r button,.mk-r button:hover{background:var(--panel);box-shadow:var(--sh);min-height:50px;padding:6px 4px;gap:6px;font-size:14px;border-radius:16px}.mk-r button[aria-pressed=true]{background:#12294b;color:#fff}:root[data-theme=dark] .mk-r button[aria-pressed=true]{background:#fff;color:#12294b}
+#mira{position:absolute;left:50%;z-index:650;width:46px;height:60px;margin:-60px 0 0 -23px;pointer-events:none}#mira[hidden]{display:none}#mira svg{position:relative;z-index:1;width:46px;height:60px;display:block;transition:transform .16s ease-out;filter:drop-shadow(0 4px 5px #0005)}#mira.solta svg{transform:translateY(-12px)}#mira i{position:absolute;left:15px;bottom:-4px;width:16px;height:8px;border-radius:50%;background:#0006}
+#mkB #iLocal{width:100%;font-size:18px;font-weight:700;margin-top:4px}
+.mk-aff{margin-top:12px}.mk-aff h4{margin:0 0 8px;font:600 15px/1.3 Inter,sans-serif}.mk-aff .chips{display:flex;flex-wrap:wrap;gap:6px}.mk-aff .chip{display:inline-flex;align-items:center;gap:7px;background:var(--soft);border-radius:14px;padding:6px 12px 6px 6px;font-size:14px;font-weight:600}.mk-aff .chip small{display:none}.mk-aff .tw{margin:8px 0 0;font-size:14px;color:var(--red);font-weight:600}.mk-aff .btns button{min-height:40px;padding:4px 12px;font-size:13.5px}
+.mk-q{margin:18px 0 8px;font:700 15px Inter,sans-serif}
+.mk-c{display:flex;flex-wrap:wrap;gap:8px}.mk-c button,.mk-c button:hover{min-height:46px;padding:6px 15px;border-radius:23px;border:0;background:var(--soft);font-size:15px}.mk-c button[aria-pressed=true]{background:#12294b;color:#fff}:root[data-theme=dark] .mk-c button[aria-pressed=true]{background:#fff;color:#12294b}
+#mkMais{margin-top:12px}#mkMais summary{font-size:15px;min-height:44px;display:flex;align-items:center}
+#status:empty{display:none}#stepper[hidden]{display:none}
+.next{position:sticky;bottom:8px;z-index:6;min-height:58px;border-radius:18px;font-size:16.5px;box-shadow:0 10px 24px -10px #00583f}
+@media(max-width:800px){#t-int{padding-top:2px!important}}
+button.primary.cta,button.primary.next{box-shadow:0 14px 0 8px var(--pane)}
+@media(max-width:800px){button.primary.cta,button.primary.next{bottom:-12px}}
+@media(max-width:800px){#affected .btns{display:none}}
 </style>
 <script>
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}

@@ -7,6 +7,8 @@ window.JI=n=>`<svg class="ji" viewBox="0 0 24 24" aria-hidden="true">${{
  sair:'<path d="M6 6l12 12M18 6 6 18"/>',
  parar:'<rect x="6" y="6" width="12" height="12" rx="2"/>',
  mapa:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ trecho:'<circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M6.8 16.5 17.2 7.5"/>',
+ lupa:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
  ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16 9.5"/>',
  fechada:'<circle cx="12" cy="12" r="9"/><path d="M7.5 12h9"/>'
 }[n]||''}</svg>`;
